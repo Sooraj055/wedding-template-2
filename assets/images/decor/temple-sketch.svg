@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180">
+  <!-- [DECORATIVE_ASSETS] Sepia sketch: Kerala temple on the backwaters -->
+  <defs>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58a5c"/><stop offset="1" stop-color="#9c5a32"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9784b" stop-opacity=".45"/><stop offset="1" stop-color="#b9784b" stop-opacity="0"/></linearGradient>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><path d="M0 0v3" stroke="#7a3f1d" stroke-width=".6" opacity=".55"/></pattern>
+    <g id="p">
+      <path d="M0 0C1-14 0-30-3-46" stroke="#9a6036" stroke-width="1.6" fill="none"/>
+      <g fill="#b77a45" stroke="#8a4f28" stroke-width=".5">
+        <path d="M-3-46c-8-3-16 0-22 7 7-3 14-4 22-7Z"/><path d="M-3-46c-5-7-13-10-20-8 7 1 14 4 20 8Z"/>
+        <path d="M-3-46c1-8 7-14 16-15-6 4-11 9-16 15Z"/><path d="M-3-46c7-4 17-3 23 3-7-1-15-2-23-3Z"/>
+        <path d="M-3-46c6 1 13 7 16 14-4-6-10-10-16-14Z"/><path d="M-3-46c-6 3-10 9-12 16 3-6 7-11 12-16Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- palms behind -->
+  <g opacity=".85">
+    <use href="#p" transform="translate(84 120) scale(1.1)"/>
+    <use href="#p" transform="translate(104 124) scale(.8)"/>
+    <use href="#p" transform="translate(296 122) scale(1.15)"/>
+    <use href="#p" transform="translate(322 118) scale(1.4)"/>
+    <use href="#p" transform="translate(346 124) scale(.9)"/>
+    <use href="#p" transform="translate(62 128) scale(.6)"/>
+  </g>
+
+  <!-- temple: side wings -->
+  <g stroke="#7a3f1d" stroke-width=".8">
+    <path d="M110 118l30-18h120l30 18Z" fill="url(#roof)"/>
+    <path d="M110 118l30-18h120l30 18Z" fill="url(#hatch)"/>
+    <rect x="116" y="118" width="168" height="16" fill="#f1d2b8"/>
+    <g fill="none"><path d="M124 118v16M136 118v16M148 118v16M160 118v16M172 118v16M228 118v16M240 118v16M252 118v16M264 118v16M276 118v16"/></g>
+    <path d="M108 134h184v4H108Z" fill="#c98e62"/>
+    <!-- central tiered tower -->
+    <path d="M160 104l40-22 40 22Z" fill="url(#roof)"/>
+    <path d="M160 104l40-22 40 22Z" fill="url(#hatch)"/>
+    <rect x="168" y="104" width="64" height="8" fill="#f1d2b8"/>
+    <path d="M168 84l32-18 32 18Z" fill="url(#roof)"/>
+    <path d="M168 84l32-18 32 18Z" fill="url(#hatch)"/>
+    <rect x="176" y="84" width="48" height="6" fill="#f1d2b8"/>
+    <path d="M178 68l22-14 22 14Z" fill="url(#roof)"/>
+    <path d="M178 68l22-14 22 14Z" fill="url(#hatch)"/>
+    <rect x="186" y="68" width="28" height="5" fill="#f1d2b8"/>
+    <path d="M188 56l12-12 12 12Z" fill="url(#roof)"/>
+    <path d="M200 44v-10" stroke-width="1.2"/>
+    <circle cx="200" cy="33" r="1.8" fill="#c98e62"/>
+    <rect x="174" y="112" width="52" height="22" fill="#f6dcc6"/>
+    <rect x="193" y="118" width="14" height="16" fill="#8a4f28"/>
+  </g>
+  <!-- steps / plinth -->
+  <path d="M100 138h200l8 6H92Z" fill="#d7a47c" stroke="#7a3f1d" stroke-width=".6"/>
+
+  <!-- palms front -->
+  <use href="#p" transform="translate(68 144) scale(1.2)"/>
+  <use href="#p" transform="translate(328 146) scale(1.05)"/>
+
+  <!-- water + reflections -->
+  <path d="M30 146c60-4 280-4 340 0" stroke="#a8693d" stroke-width="1" fill="none"/>
+  <rect x="96" y="146" width="208" height="26" fill="url(#fade)"/>
+  <g stroke="#a8693d" stroke-width=".7" opacity=".7">
+    <path d="M60 152h60M150 154h100M280 152h60M90 160h50M180 162h60M270 160h40M120 168h40M220 170h50"/>
+  </g>
+</svg>

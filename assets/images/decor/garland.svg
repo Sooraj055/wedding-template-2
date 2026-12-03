@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 200">
+  <!-- [DECORATIVE_ASSETS] Hanging jasmine strand with red flowers -->
+  <defs>
+    <radialGradient id="j" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f7efe0"/><stop offset="1" stop-color="#d9c9a8"/></radialGradient>
+    <radialGradient id="r" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e0303c"/><stop offset=".7" stop-color="#a5121e"/><stop offset="1" stop-color="#6b0910"/></radialGradient>
+    <g id="jas"><circle r="5.2" fill="url(#j)"/><path d="M-3-1c2 2 4 2 6 0M-1-3c1 2 1 4 0 6" stroke="#cdbb96" stroke-width=".5" fill="none"/></g>
+    <g id="rose">
+      <circle r="7" fill="url(#r)"/>
+      <path d="M-4-2c2-3 6-3 8 0M-5 2c3 3 7 3 10 0M-2-5c2 2 2 4 0 6" stroke="#5a050b" stroke-width=".8" fill="none"/>
+    </g>
+  </defs>
+  <path d="M20 0v192" stroke="#c9b27a" stroke-width=".8"/>
+  <path d="M20 2c-8 2-14 10-14 18 6-4 12-10 14-18Z" fill="#6a8a2a"/>
+  <path d="M20 2c8 4 12 12 10 20-6-4-10-12-10-20Z" fill="#7d9a34"/>
+  <use href="#jas" x="20" y="22"/><use href="#jas" x="20" y="32"/><use href="#jas" x="20" y="42"/>
+  <use href="#jas" x="20" y="52"/><use href="#jas" x="20" y="62"/>
+  <use href="#rose" x="20" y="76"/>
+  <use href="#jas" x="20" y="90"/><use href="#jas" x="20" y="100"/><use href="#jas" x="20" y="110"/>
+  <use href="#jas" x="20" y="120"/>
+  <use href="#rose" x="20" y="134"/>
+  <use href="#jas" x="20" y="148"/><use href="#jas" x="20" y="158"/><use href="#jas" x="20" y="168"/>
+  <path d="M20 174l-5 10h10Z" fill="#b8141f"/>
+  <path d="M17 182c0 6 6 6 6 0" fill="#d6a33e"/>
+</svg>

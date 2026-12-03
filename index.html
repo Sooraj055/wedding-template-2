@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4dcd7" />
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to our wedding celebration." />
+  <!-- Link-preview card for WhatsApp etc. Add a JPG/PNG (1200x630) and set its full URL:
+       <meta property="og:image" content="https://your-site/assets/images/og-preview.jpg" /> -->
+  <meta property="og:title" content="Wedding Invitation" />
+  <meta property="og:description" content="You are cordially invited to our wedding celebration." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="is-locked">
+
+  <!-- Shared SVG clip shapes (arched frames) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="clip-arch" clipPathUnits="objectBoundingBox">
+        <path d="M0,1 V0.3 C0,0.22 0.06,0.18 0.12,0.17 C0.16,0.1 0.26,0.07 0.34,0.08 C0.40,0.03 0.46,0.02 0.5,0 C0.54,0.02 0.60,0.03 0.66,0.08 C0.74,0.07 0.84,0.1 0.88,0.17 C0.94,0.18 1,0.22 1,0.3 V1 Z"/>
+      </clipPath>
+      <clipPath id="clip-frame" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.94 V0.24 C0,0.18 0.05,0.15 0.1,0.14 C0.14,0.08 0.24,0.06 0.32,0.07 C0.39,0.03 0.45,0.015 0.5,0 C0.55,0.015 0.61,0.03 0.68,0.07 C0.76,0.06 0.86,0.08 0.9,0.14 C0.95,0.15 1,0.18 1,0.24 V0.94 C1,0.975 0.97,1 0.94,1 H0.06 C0.03,1 0,0.975 0,0.94 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ================= OPENING: temple doors ================= -->
+  <div class="intro" id="intro" aria-label="Invitation opening">
+    <div class="intro-stage">
+      <div class="intro-scene">
+        <img class="intro-bg" src="assets/images/intro/backwater-scene.svg" alt="" />
+        <img class="intro-leaves" src="assets/images/intro/arch-leaves.svg" alt="" />
+        <div class="intro-card">
+          <span class="intro-lotus" data-icon="lotus"></span>
+          <svg class="intro-arch" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M18 420V160C18 120 46 104 78 100C98 70 126 58 150 34C174 58 202 70 222 100C254 104 282 120 282 160V420"/>
+          </svg>
+          <div class="intro-text">
+            <p class="intro-invited" data-text="intro.invitedLine"></p>
+            <h1 class="intro-heading fit" data-text="intro.heading"></h1>
+            <p class="intro-of"><span data-text="intro.connector"></span></p>
+            <p class="intro-name fit" data-text="couple.groomName"></p>
+            <p class="intro-amp">&amp;</p>
+            <p class="intro-name fit" data-text="couple.brideName"></p>
+            <span class="intro-flower" data-component="ornament"></span>
+          </div>
+        </div>
+      </div>
+      <div class="doors" id="doors">
+        <div class="door door--left"><img src="assets/images/intro/door.svg" alt="" /></div>
+        <div class="door door--right"><img src="assets/images/intro/door-right.svg" alt="" /></div>
+      </div>
+      <img class="intro-frame" src="assets/images/intro/arch-frame.svg" alt="" />
+      <img class="intro-garland g1" src="assets/images/decor/garland.svg" alt="" />
+      <img class="intro-garland g2" src="assets/images/decor/garland.svg" alt="" />
+      <img class="intro-garland g3" src="assets/images/decor/garland.svg" alt="" />
+      <img class="intro-garland g4" src="assets/images/decor/garland.svg" alt="" />
+      <button class="btn btn-maroon intro-tap" id="tapToOpen" type="button">
+        <span data-icon="hand"></span><span data-text="intro.tapLabel"></span>
+      </button>
+      <button class="skip" id="skipIntro" type="button" data-text="intro.skipLabel"></button>
+    </div>
+  </div>
+
+  <!-- ================= Floating controls ================= -->
+  <div class="controls" id="controls">
+    <button class="ctrl ctrl--music" id="musicToggle" type="button" aria-label="Toggle music" aria-pressed="false">
+      <span class="ico-on" data-icon="speaker"></span><span class="ico-off" data-icon="speakerOff"></span>
+    </button>
+    <button class="ctrl ctrl--menu" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span data-icon="menu"></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu-backdrop" data-close></div>
+    <div class="menu-panel">
+      <button class="menu-close" type="button" data-close aria-label="Close menu">&times;</button>
+      <span class="menu-lotus" data-icon="lotus"></span>
+      <ul class="menu-list" id="menuList"></ul>
+      <span data-component="ornament"></span>
+    </div>
+  </nav>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- ================= INVITATION PAGE ================= -->
+  <main class="page" id="page">
+
+    <!-- HERO -->
+    <section class="section hero" id="hero">
+      <img class="garland garland--tl" src="assets/images/decor/garland.svg" alt="" />
+      <img class="garland garland--tr" src="assets/images/decor/garland.svg" alt="" />
+      <img class="hero-lamp reveal" src="assets/images/decor/hanging-lamp.svg" alt="" />
+      <p class="caps hero-invited reveal" data-text="hero.invitedLine"></p>
+      <span class="reveal" data-component="ornament"></span>
+      <h2 class="script hero-script reveal" data-text="hero.script"></h2>
+      <p class="caps caps--sm reveal" data-text="hero.subLine"></p>
+      <h1 class="name fit reveal" data-text="couple.groomName"></h1>
+      <p class="amp-line reveal"><span>&amp;</span></p>
+      <h1 class="name fit reveal" data-text="couple.brideName"></h1>
+      <span class="reveal" data-component="ornament"></span>
+      <div class="reveal" data-component="scene" data-variant="hero"></div>
+      <a class="round-arrow reveal" href="#blessing" aria-label="Continue"><span data-icon="chevron"></span></a>
+      <div data-component="wave"></div>
+    </section>
+
+    <!-- BLESSING -->
+    <section class="section blessing" id="blessing">
+      <span class="ganesha reveal" data-icon="ganesha"></span>
+      <p class="invocation deva reveal" data-text="blessing.invocation"></p>
+      <span class="reveal" data-component="dot-divider"></span>
+      <p class="verse deva reveal" data-lines="blessing.verse"></p>
+      <p class="translit reveal" data-lines="blessing.transliteration"></p>
+      <span class="reveal" data-component="dot-divider"></span>
+      <p class="quote reveal" data-text="blessing.translation"></p>
+      <p class="caps caps--xs reveal" data-text="blessing.source"></p>
+      <img class="lotus-pond reveal" src="assets/images/decor/lotus-pond.svg" alt="" />
+    </section>
+
+    <div data-component="knot-divider" data-variant="garlands"></div>
+
+    <!-- OUR STORY -->
+    <section class="section story" id="story">
+      <h2 class="script title reveal" data-text="story.title"></h2>
+      <span class="reveal" data-component="ornament"></span>
+      <div class="story-pair">
+        <div class="story-row story-row--left reveal">
+          <figure class="photo-frame"><img data-src="couple.groomPhoto" alt="Groom" /></figure>
+          <div class="story-caption">
+            <p class="story-name story-name--sm" data-text="couple.groomName"></p>
+            <span data-component="dot-divider"></span>
+          </div>
+        </div>
+        <div class="story-row story-row--right reveal">
+          <div class="story-caption">
+            <p class="story-name" data-text="couple.brideName"></p>
+            <span data-component="dot-divider"></span>
+          </div>
+          <figure class="photo-frame"><img data-src="couple.bridePhoto" alt="Bride" /></figure>
+        </div>
+      </div>
+      <span class="reveal" data-component="heart-divider"></span>
+      <p class="tagline reveal" data-text="story.tagline"></p>
+      <div class="reveal" data-component="scene" data-variant="full"></div>
+    </section>
+
+    <div data-component="knot-divider" data-variant="leaves"></div>
+
+    <!-- FAMILIES -->
+    <section class="section families" id="families">
+      <span class="lotus-ico reveal" data-icon="lotus"></span>
+      <h2 class="script title reveal" data-text="families.title"></h2>
+      <span class="reveal" data-component="dot-divider"></span>
+      <div class="family-grid">
+        <article class="arch-card reveal" data-component="arch-card">
+          <span class="lotus-ico lotus-ico--sm" data-icon="lotus"></span>
+          <h3 class="card-script" data-text="families.groom.label"></h3>
+          <p class="rel" data-text="families.groom.relation"></p>
+          <p class="parents" data-lines="families.groom.parents"></p>
+          <p class="home" data-text="families.groom.home"></p>
+          <p class="home" data-text="families.groom.city"></p>
+        </article>
+        <article class="arch-card reveal" data-component="arch-card">
+          <span class="lotus-ico lotus-ico--sm" data-icon="lotus"></span>
+          <h3 class="card-script" data-text="families.bride.label"></h3>
+          <p class="rel" data-text="families.bride.relation"></p>
+          <p class="parents" data-lines="families.bride.parents"></p>
+          <p class="home" data-text="families.bride.home"></p>
+          <p class="home" data-text="families.bride.city"></p>
+        </article>
+      </div>
+      <span class="reveal" data-component="dot-divider"></span>
+      <div class="pill-title reveal"><span data-icon="flourishL"></span><span class="pill" data-text="families.sharingTitle"></span><span data-icon="flourishR"></span></div>
+      <p class="caps caps--xs reveal" data-text="families.siblingsLabel"></p>
+      <p class="small-text reveal" data-text="families.siblings"></p>
+      <span class="reveal" data-component="dot-divider"></span>
+      <div class="flourish-title reveal"><span data-icon="flourishL"></span><span class="script script--sm" data-text="families.blessingsTitle"></span><span data-icon="flourishR"></span></div>
+      <p class="small-text reveal" data-text="families.blessingsText"></p>
+      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+    </section>
+
+    <div data-component="knot-divider"></div>
+
+    <!-- THE WEDDING -->
+    <section class="section wedding" id="wedding">
+      <h2 class="script title title--stack reveal"><span class="the">The</span><span>Wedding</span></h2>
+      <span class="reveal" data-component="ornament"></span>
+      <ul class="event-info reveal">
+        <li><span data-icon="calendar"></span><p><span data-text="wedding.dayLabel"></span><br /><span data-text="wedding.dateLabel"></span></p></li>
+        <li><span data-icon="clock"></span><p><span data-text="wedding.eventName"></span><br /><span data-text="wedding.timeLabel"></span></p></li>
+      </ul>
+      <span class="reveal" data-component="ornament"></span>
+      <div class="countdown reveal" id="countdown">
+        <p class="caps caps--xs" data-text="wedding.countdownTitle"></p>
+        <div class="cd-grid">
+          <div class="cd-box"><b data-cd="days">00</b><small>Days</small></div>
+          <div class="cd-box"><b data-cd="hours">00</b><small>Hours</small></div>
+          <div class="cd-box"><b data-cd="minutes">00</b><small>Minutes</small></div>
+          <div class="cd-box"><b data-cd="seconds">00</b><small>Seconds</small></div>
+        </div>
+      </div>
+      <div class="cal-buttons reveal">
+        <a class="btn btn-outline" id="gcalBtn" target="_blank" rel="noopener"><span data-icon="calendar"></span>Add to Google Calendar</a>
+        <button class="btn btn-outline" id="icsBtn" type="button"><span data-icon="calendar"></span>Add to Apple Calendar</button>
+      </div>
+      <img class="strip strip--temple reveal" src="assets/images/decor/temple-sketch.svg" alt="" />
+    </section>
+
+    <div data-component="knot-divider" data-variant="leaves"></div>
+
+    <!-- VENUE -->
+    <section class="section venue" id="venue">
+      <span class="pin reveal" data-icon="pin"></span>
+      <h2 class="script title reveal" data-text="venue.title"></h2>
+      <span class="reveal" data-component="ornament"></span>
+      <figure class="venue-frame reveal">
+        <img class="venue-img" data-src="venue.image" alt="Venue" />
+        <img class="venue-lamp venue-lamp--l" src="assets/images/decor/hanging-lamp.svg" alt="" />
+        <img class="venue-lamp venue-lamp--r" src="assets/images/decor/hanging-lamp.svg" alt="" />
+        <span class="frame-outline" data-component="frame-outline"></span>
+      </figure>
+      <p class="venue-name reveal"><span data-icon="flourishL"></span><span data-text="venue.name"></span><span data-icon="flourishR"></span></p>
+      <p class="venue-address reveal" data-text="venue.address"></p>
+      <span class="reveal" data-component="ornament"></span>
+      <a class="btn btn-maroon reveal" id="mapsBtn" target="_blank" rel="noopener"><span data-icon="send"></span><span data-text="venue.buttonLabel"></span></a>
+      <img class="strip reveal" src="assets/images/decor/palm-strip.svg" alt="" />
+    </section>
+
+    <div data-component="knot-divider"></div>
+
+    <!-- WISHES -->
+    <section class="section wishes" id="wishes">
+      <span class="lotus-ico reveal" data-icon="lotus"></span>
+      <h2 class="script title title--md reveal" data-text="wishes.title"></h2>
+      <span class="reveal" data-component="ornament"></span>
+      <p class="small-text wishes-intro reveal" data-text="wishes.intro"></p>
+      <form class="wish-form reveal" id="wishForm" novalidate>
+        <label class="field"><span data-icon="user"></span><input name="name" maxlength="40" required autocomplete="name" data-placeholder="wishes.namePlaceholder" /></label>
+        <label class="field"><span data-icon="pen"></span><textarea name="message" rows="1" maxlength="280" required data-placeholder="wishes.messagePlaceholder"></textarea></label>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        <button class="btn btn-maroon btn--sm" type="submit"><span data-icon="send"></span><span data-text="wishes.buttonLabel"></span></button>
+      </form>
+      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <div class="wall" id="wall">
+        <span class="heart-ico reveal" data-icon="heart"></span>
+        <h2 class="script title title--md reveal" data-text="wishes.listTitle"></h2>
+        <span class="reveal" data-component="ornament"></span>
+        <ul class="wish-list" id="wishList"></ul>
+      </div>
+      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+    </section>
+
+    <div data-component="knot-divider" data-variant="garlands"></div>
+
+    <!-- THANK YOU -->
+    <section class="section thanks" id="thanks">
+      <span class="lotus-ico reveal" data-icon="lotus"></span>
+      <h2 class="script title title--xl reveal" data-text="thankYou.title"></h2>
+      <span class="reveal" data-component="ornament"></span>
+      <p class="thanks-msg reveal" data-text="thankYou.message"></p>
+      <span class="reveal" data-component="heart-divider"></span>
+      <p class="signoff reveal" data-text="thankYou.signOff"></p>
+      <p class="script script--names fit reveal" data-text="couple.coupleNames"></p>
+      <span class="reveal" data-component="ornament"></span>
+      <div class="reveal" data-component="scene" data-variant="full"></div>
+      <button class="btn btn-outline btn--replay reveal" id="replayBtn" type="button"><span data-icon="replay"></span><span data-text="thankYou.replayLabel"></span></button>
+      <footer class="footer"><span data-text="footer.text"></span> · ©<span data-text="footer.year"></span></footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/reveal.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

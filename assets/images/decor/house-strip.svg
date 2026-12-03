@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80">
+  <!-- [DECORATIVE_ASSETS] Sepia strip: Kerala nalukettu house flanked by palms -->
+  <defs>
+    <g id="p">
+      <path d="M0 0C1-12 0-24-3-36" stroke="#b4692e" stroke-width="1.4" fill="none"/>
+      <g fill="#c97b3a">
+        <path d="M-3-36c-7-3-14 0-19 6 6-3 12-4 19-6Z"/><path d="M-3-36c-4-6-11-8-17-7 6 1 12 3 17 7Z"/>
+        <path d="M-3-36c1-7 6-12 14-13-5 4-10 8-14 13Z"/><path d="M-3-36c6-3 15-2 20 3-6-1-13-2-20-3Z"/>
+        <path d="M-3-36c5 1 11 6 14 12-4-5-9-9-14-12Z"/><path d="M-3-36c-5 3-8 8-10 14 3-5 6-10 10-14Z"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#p" transform="translate(40 60) scale(1.1)"/>
+  <use href="#p" transform="translate(60 62) scale(.8)"/>
+  <use href="#p" transform="translate(80 62) scale(.6)"/>
+  <use href="#p" transform="translate(250 60) scale(.75)"/>
+  <use href="#p" transform="translate(272 58) scale(1.15)"/>
+  <use href="#p" transform="translate(292 62) scale(.6)"/>
+  <g stroke="#8a4a1e" stroke-width=".7">
+    <path d="M110 48l20-14h60l20 14Z" fill="#c9844a"/>
+    <path d="M134 34l26-16 26 16Z" fill="#b8713a"/>
+    <path d="M150 20l10-8 10 8Z" fill="#a96030"/>
+    <rect x="118" y="48" width="84" height="10" fill="#f0cfae"/>
+    <path d="M126 48v10M138 48v10M150 48v10M170 48v10M182 48v10M194 48v10" fill="none"/>
+    <rect x="156" y="49" width="8" height="9" fill="#9a5426"/>
+    <path d="M108 58h104v3H108Z" fill="#c9844a"/>
+  </g>
+  <path d="M10 62c80-3 220-3 300 0" stroke="#c07a42" stroke-width=".9" fill="none"/>
+  <g stroke="#d29563" stroke-width=".7" opacity=".7"><path d="M60 68h50M130 70h60M210 68h50M100 74h40M180 76h40"/></g>
+</svg>

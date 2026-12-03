@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+  <!-- [DECORATIVE_ASSETS] Carved teak doorway frame. The doors sit behind it (hinged inside the opening). -->
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1206"/><stop offset=".25" stop-color="#5a200b"/><stop offset="1" stop-color="#43160a"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="400" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .004" numOctaves="5" seed="9" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .1  0 0 0 0 .03  0 0 0 0 .01  2.2 0 0 0 -.95" result="dark"/>
+      <feColorMatrix in="n" values="0 0 0 0 .62  0 0 0 0 .24  0 0 0 0 .1  -1.3 0 0 0 .48" result="light"/>
+      <feMerge result="g"><feMergeNode in="SourceGraphic"/><feMergeNode in="light"/><feMergeNode in="dark"/></feMerge>
+      <feComposite in="g" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="relief" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="bump"/>
+      <feDiffuseLighting in="bump" surfaceScale="5" diffuseConstant="1.35" lighting-color="#fff" result="diff"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting>
+      <feSpecularLighting in="bump" surfaceScale="5" specularConstant="1" specularExponent="14" lighting-color="#ffc98c" result="spec"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting>
+      <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3=".5" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in" result="carved"/>
+      <feOffset in="SourceAlpha" dx="1.5" dy="2.5" result="off"/><feGaussianBlur in="off" stdDeviation="1.6" result="offb"/>
+      <feFlood flood-color="#120400" flood-opacity=".85"/><feComposite in2="offb" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="carved"/></feMerge>
+    </filter>
+    <!-- inner shadow cast by the frame onto the doors/scene -->
+    <filter id="cast" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset dx="0" dy="4" result="o"/>
+      <feFlood flood-color="#0c0200" flood-opacity=".75"/><feComposite in2="o" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- a small carved scroll used along the arch band -->
+    <g id="scroll"><path d="M0 0c6-8 18-8 20 0 1 5-4 8-8 5-3-2-1-6 2-5"/><path d="M0 0c-6-8-18-8-20 0-1 5 4 8 8 5 3-2 1-6-2-5"/></g>
+    <g id="rose">
+      <circle r="7"/><g><ellipse cy="-9" rx="3" ry="4.5"/><ellipse cy="-9" rx="3" ry="4.5" transform="rotate(60)"/><ellipse cy="-9" rx="3" ry="4.5" transform="rotate(120)"/><ellipse cy="-9" rx="3" ry="4.5" transform="rotate(180)"/><ellipse cy="-9" rx="3" ry="4.5" transform="rotate(240)"/><ellipse cy="-9" rx="3" ry="4.5" transform="rotate(300)"/></g>
+    </g>
+  </defs>
+
+  <!-- frame body: everything outside the cusped arch opening -->
+  <g filter="url(#cast)">
+    <g filter="url(#grain)">
+      <path fill-rule="evenodd" fill="url(#w)" d="M0 0H400V800H0Z
+        M24 800V150C24 122 40 110 60 106 70 82 92 72 114 74 128 54 152 44 172 44 182 30 192 24 200 18 208 24 218 30 228 44 248 44 272 54 286 74 308 72 330 82 340 106 360 110 376 122 376 150V800Z"/>
+    </g>
+  </g>
+
+  <!-- raised moulding following the opening -->
+  <g filter="url(#relief)" fill="none" stroke="#5c220d" stroke-width="5">
+    <path d="M30 800V152C30 126 45 115 64 111 74 88 95 79 116 81 130 61 153 52 173 52 183 38 192 32 200 27 208 32 217 38 227 52 247 52 270 61 284 81 305 79 326 88 336 111 355 115 370 126 370 152V800"/>
+  </g>
+  <g filter="url(#relief)" fill="none" stroke="#4e1c0a" stroke-width="2.5">
+    <path d="M10 800V140C10 104 34 88 52 84 64 58 90 46 112 48 128 26 156 16 176 16 186 8 194 4 200 0 206 4 214 8 224 16 244 16 272 26 288 48 310 46 336 58 348 84 366 88 390 104 390 140V800"/>
+  </g>
+
+  <!-- carved band between the two mouldings -->
+  <g filter="url(#relief)" fill="none" stroke="#6a2a10" stroke-width="2.6" stroke-linecap="round">
+    <use href="#scroll" transform="translate(44 104) rotate(-55) scale(.8)"/>
+    <use href="#scroll" transform="translate(86 70) rotate(-30) scale(.8)"/>
+    <use href="#scroll" transform="translate(140 40) rotate(-18) scale(.8)"/>
+    <use href="#scroll" transform="translate(260 40) rotate(18) scale(.8)"/>
+    <use href="#scroll" transform="translate(314 70) rotate(30) scale(.8)"/>
+    <use href="#scroll" transform="translate(356 104) rotate(55) scale(.8)"/>
+  </g>
+  <g filter="url(#relief)" fill="#6e2c12">
+    <use href="#rose" transform="translate(200 14) scale(.9)"/>
+    <use href="#rose" transform="translate(17 170) scale(.6)"/>
+    <use href="#rose" transform="translate(383 170) scale(.6)"/>
+    <use href="#rose" transform="translate(17 420) scale(.6)"/>
+    <use href="#rose" transform="translate(383 420) scale(.6)"/>
+    <use href="#rose" transform="translate(17 670) scale(.6)"/>
+    <use href="#rose" transform="translate(383 670) scale(.6)"/>
+  </g>
+  <!-- post flutes -->
+  <g filter="url(#relief)" fill="none" stroke="#5a210c" stroke-width="2">
+    <path d="M17 190v210M17 440v210M383 190v210M383 440v210"/>
+  </g>
+</svg>

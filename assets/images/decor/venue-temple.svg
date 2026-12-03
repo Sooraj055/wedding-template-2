@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <!-- [BACKGROUND_IMAGE] Venue illustration – replace with a photo/drawing of your venue -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d6c8"/><stop offset="1" stop-color="#e9bfa6"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47a45"/><stop offset="1" stop-color="#8f4a22"/></linearGradient>
+    <pattern id="h" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><path d="M0 0v3" stroke="#6e3010" stroke-width=".6" opacity=".5"/></pattern>
+    <g id="p">
+      <path d="M0 0C1-12 0-24-3-36" stroke="#9a5a2e" stroke-width="1.4" fill="none"/>
+      <g fill="#b9763e"><path d="M-3-36c-7-3-14 0-19 6 6-3 12-4 19-6Z"/><path d="M-3-36c-4-6-11-8-17-7 6 1 12 3 17 7Z"/><path d="M-3-36c1-7 6-12 14-13-5 4-10 8-14 13Z"/><path d="M-3-36c6-3 15-2 20 3-6-1-13-2-20-3Z"/><path d="M-3-36c5 1 11 6 14 12-4-5-9-9-14-12Z"/></g>
+    </g>
+  </defs>
+  <rect width="240" height="150" fill="url(#bg)"/>
+  <use href="#p" transform="translate(56 88) scale(1.2)"/>
+  <use href="#p" transform="translate(178 84) scale(1.3)"/>
+  <use href="#p" transform="translate(196 92) scale(.8)"/>
+  <use href="#p" transform="translate(40 96) scale(.7)"/>
+  <g stroke="#6e3010" stroke-width=".8">
+    <path d="M50 96l70-40 70 40Z" fill="url(#roof)"/><path d="M50 96l70-40 70 40Z" fill="url(#h)"/>
+    <path d="M86 62l34-24 34 24Z" fill="url(#roof)"/><path d="M86 62l34-24 34 24Z" fill="url(#h)"/>
+    <path d="M120 38v-10"/><circle cx="120" cy="27" r="2" fill="#d9a066"/>
+    <rect x="66" y="96" width="108" height="20" fill="#f6dcc8"/>
+    <path d="M76 96v20M90 96v20M104 96v20M136 96v20M150 96v20M164 96v20" fill="none"/>
+    <rect x="112" y="100" width="16" height="16" fill="#7a3a16"/>
+    <path d="M58 116h124l6 6H52Z" fill="#d9a57d"/>
+    <path d="M70 122h100l6 6H64Z" fill="#cf9670"/>
+    <path d="M84 128h72l6 6H78Z" fill="#c5885f"/>
+  </g>
+  <g stroke="#a9643a" stroke-width=".7" opacity=".7"><path d="M20 140h60M150 140h70M60 146h120"/></g>
+</svg>

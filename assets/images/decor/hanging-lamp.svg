@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50">
+  <!-- [DECORATIVE_ASSETS] Brass hanging lamp at the top of the invitation -->
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e3a12"/><stop offset=".3" stop-color="#e9b572"/><stop offset=".55" stop-color="#c98a45"/><stop offset="1" stop-color="#5a2c0c"/>
+    </linearGradient>
+    <radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M40 0v14" stroke="#8a5a2a" stroke-width="1.4"/>
+  <circle cx="40" cy="22" r="12" fill="url(#g)"/>
+  <circle cx="22" cy="26" r="8" fill="url(#g)"/><circle cx="58" cy="26" r="8" fill="url(#g)"/>
+  <path d="M40 15c-2 3-2 6 0 8 2-2 2-5 0-8Z" fill="#ffb84a"/>
+  <path d="M22 20c-2 3-2 5 0 7 2-2 2-4 0-7Z" fill="#ffb84a"/>
+  <path d="M58 20c-2 3-2 5 0 7 2-2 2-4 0-7Z" fill="#ffb84a"/>
+  <path d="M14 27h52c-2 8-12 13-26 13S16 35 14 27Z" fill="url(#b)"/>
+  <ellipse cx="40" cy="27" rx="26" ry="3.5" fill="#a4692c"/>
+  <path d="M36 40h8l-1 6h-6Z" fill="url(#b)"/>
+  <circle cx="40" cy="48" r="2" fill="url(#b)"/>
+</svg>

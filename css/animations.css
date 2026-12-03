@@ -1,0 +1,44 @@
+/* =========================================================
+   ANIMATIONS — tweak durations/distances via variables.css
+   ========================================================= */
+
+/* scroll reveal: fade + rise + un-blur, staggered by --i */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+  filter: blur(var(--reveal-blur));
+  transition:
+    opacity var(--reveal-dur) var(--ease),
+    transform var(--reveal-dur) var(--ease),
+    filter var(--reveal-dur) var(--ease);
+  transition-delay: calc(var(--i, 0) * var(--reveal-stagger));
+}
+.reveal.is-in { opacity: 1; transform: none; filter: none; }
+/* script titles get a slightly softer, longer reveal */
+.script.reveal { transition-duration: calc(var(--reveal-dur) * 1.3); }
+/* knot dividers draw their line in */
+.knot-divider.reveal { filter: none; transform: none; }
+.knot-divider path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.6s var(--ease); }
+.knot-divider.is-in path { stroke-dashoffset: 0; }
+.knot-divider .kd-end { opacity: 0; transform-origin: 50% 0; transition: opacity 1s var(--ease) .5s; }
+.knot-divider.is-in .kd-end { opacity: 1; }
+.knot-divider.is-in .kd-garland { animation: sway 5s ease-in-out infinite; }
+.knot-divider.is-in .kd-garland.kd-end--r { animation-delay: -2.5s; }
+
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes seam { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes tick { 0% { transform: translateY(-30%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes popIn { 0% { transform: translateY(-10px) scale(.96); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sound { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* gentle float for the lamp flame glow */
+.hero-lamp { animation: floaty 4s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 2px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition-duration: .01s; transition-delay: 0s; filter: none; transform: none; }
+  .garland, .intro-garland, .hero-lamp, .round-arrow::after { animation: none !important; }
+}

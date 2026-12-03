@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+  <!-- [DECORATIVE_ASSETS] Leaves hanging inside the doorway arch (seen once the doors open) -->
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3b04e"/><stop offset="1" stop-color="#5c6e22"/></linearGradient>
+    <g id="leaf"><path d="M0 0c7 5 9 14 4 23-7-5-9-14-4-23Z" fill="url(#lg)"/><path d="M0 0c2 7 3 15 4 23" stroke="#45531a" stroke-width=".6" fill="none"/></g>
+    <g id="cluster">
+      <path d="M0 0c4 12 2 26-2 40" stroke="#5c4a22" stroke-width="1.1" fill="none"/>
+      <use href="#leaf" transform="translate(0 4) rotate(-45)"/><use href="#leaf" transform="translate(2 9) rotate(35)"/>
+      <use href="#leaf" transform="translate(1 18) rotate(-25)"/><use href="#leaf" transform="translate(2 23) rotate(50)"/>
+      <use href="#leaf" transform="translate(0 32) rotate(5)"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#cluster" transform="translate(48 118) scale(1.4)"/>
+    <use href="#cluster" transform="translate(72 98) scale(1.25)"/>
+    <use href="#cluster" transform="translate(100 82) scale(1.2)"/>
+    <use href="#cluster" transform="translate(128 64) scale(1.05)"/>
+    <use href="#cluster" transform="translate(158 50) scale(.95)"/>
+    <use href="#cluster" transform="translate(242 50) scale(.95)"/>
+    <use href="#cluster" transform="translate(272 64) scale(1.05)"/>
+    <use href="#cluster" transform="translate(300 82) scale(1.2)"/>
+    <use href="#cluster" transform="translate(328 98) scale(1.25)"/>
+    <use href="#cluster" transform="translate(352 118) scale(1.4)"/>
+    <use href="#cluster" transform="translate(34 150) scale(1.5)"/>
+    <use href="#cluster" transform="translate(366 150) scale(1.5)"/>
+  </g>
+</svg>

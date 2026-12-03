@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70">
+  <!-- [DECORATIVE_ASSETS] Olive-leaf sprig hanging from the section dividers -->
+  <defs>
+    <g id="l"><path d="M0 0c5 3 7 10 4 17-5-3-7-10-4-17Z" fill="#8f9a5a"/><path d="M0 0c2 6 3 11 4 17" stroke="#5d6634" stroke-width=".5" fill="none"/></g>
+  </defs>
+  <path d="M6 2c10 14 20 32 26 60" stroke="#7a7a44" stroke-width="1" fill="none"/>
+  <use href="#l" transform="translate(10 8) rotate(-60)"/>
+  <use href="#l" transform="translate(12 10) rotate(10)"/>
+  <use href="#l" transform="translate(17 20) rotate(-70)"/>
+  <use href="#l" transform="translate(19 22) rotate(5)"/>
+  <use href="#l" transform="translate(23 33) rotate(-65)"/>
+  <use href="#l" transform="translate(25 35) rotate(0)"/>
+  <use href="#l" transform="translate(28 46) rotate(-60)"/>
+  <use href="#l" transform="translate(30 48) rotate(-5)"/>
+  <use href="#l" transform="translate(31 60) rotate(-25)"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380">
+  <!-- [COUPLE_PHOTO] placeholder — replace with a real photo (jpg/png/webp, portrait ~4:5) -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2d8"/><stop offset="1" stop-color="#c9a58e"/></linearGradient></defs>
+  <rect width="300" height="380" fill="url(#g)"/>
+  <circle cx="150" cy="150" r="58" fill="#8c6a58" opacity=".75"/>
+  <path d="M40 380c6-90 54-140 110-140s104 50 110 140Z" fill="#8c6a58" opacity=".75"/>
+  <text x="150" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#fff" opacity=".9">[COUPLE_PHOTO]</text>
+</svg>

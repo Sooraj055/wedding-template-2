@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+  <!-- [BACKGROUND_IMAGE] Backwater scene seen through the opened doors -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d3cd"/>
+      <stop offset=".55" stop-color="#f6dcd4"/>
+      <stop offset=".7" stop-color="#f3d2c4"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efcfc5"/>
+      <stop offset="1" stop-color="#d9a796"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9805a"/>
+      <stop offset=".4" stop-color="#a35a36"/>
+      <stop offset="1" stop-color="#6e3219"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4a15"/>
+      <stop offset=".35" stop-color="#f3cd7c"/>
+      <stop offset=".6" stop-color="#c58b35"/>
+      <stop offset="1" stop-color="#6a3e10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3e6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff3e6" stop-opacity="0"/>
+    </radialGradient>
+    <g id="palm">
+      <path d="M0 0C2-20 1-45-3-70" stroke="#5d4a2a" stroke-width="2.4" fill="none"/>
+      <g fill="#6f7f3a">
+        <path d="M-3-70c-10-4-22 0-30 10 10-4 20-6 30-10Z"/>
+        <path d="M-3-70c-6-10-18-14-28-12 10 2 20 6 28 12Z"/>
+        <path d="M-3-70c2-12 10-20 22-22-8 6-16 12-22 22Z"/>
+        <path d="M-3-70c10-6 24-4 32 4-10-2-22-4-32-4Z"/>
+        <path d="M-3-70c8 2 18 10 22 20-6-8-14-14-22-20Z"/>
+        <path d="M-3-70c-8 4-14 12-16 22 4-8 10-16 16-22Z"/>
+      </g>
+    </g>
+    <g id="flame">
+      <path d="M0 0c-3-5-2-10 0-14 2 4 3 9 0 14Z" fill="#ffcf6b"/>
+      <circle cy="-6" r="10" fill="url(#glow)"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="800" fill="url(#sky)"/>
+  <circle cx="200" cy="420" r="160" fill="url(#glow)" opacity=".6"/>
+
+  <!-- far shore -->
+  <path d="M0 528c40-6 80-4 120-2s90 0 140-4 100 0 140 4v14H0Z" fill="#c9b7a0" opacity=".55"/>
+  <g opacity=".6">
+    <use href="#palm" x="0" y="0" transform="translate(40 528) scale(.45)"/>
+    <use href="#palm" x="0" y="0" transform="translate(58 528) scale(.35)"/>
+    <use href="#palm" x="0" y="0" transform="translate(150 526) scale(.3)"/>
+    <use href="#palm" x="0" y="0" transform="translate(178 526) scale(.38)"/>
+  </g>
+
+  <!-- right shore with Kerala house -->
+  <path d="M220 540c30-12 80-16 180-14v24H220Z" fill="#7d7a46"/>
+  <g>
+    <use href="#palm" transform="translate(318 470) scale(1.05)"/>
+    <use href="#palm" transform="translate(344 480) scale(.85)"/>
+    <use href="#palm" transform="translate(372 474) scale(1.15)"/>
+    <use href="#palm" transform="translate(250 528) scale(.6)"/>
+    <use href="#palm" transform="translate(268 530) scale(.5)"/>
+  </g>
+  <!-- house -->
+  <g transform="translate(276 470)">
+    <path d="M-10 32L30 6 70 32Z" fill="#8f3b1f"/>
+    <path d="M-16 34h92l-8-6H-8Z" fill="#6b2a14"/>
+    <path d="M4 14L30-6 56 14Z" fill="#a24626"/>
+    <path d="M0 16h60l-6-5H6Z" fill="#7b301a"/>
+    <rect x="-4" y="34" width="68" height="26" fill="#efd9bd"/>
+    <g fill="#5a2a14"><rect x="6" y="40" width="8" height="14"/><rect x="24" y="40" width="10" height="20"/><rect x="44" y="40" width="8" height="14"/></g>
+    <rect x="-8" y="60" width="76" height="4" fill="#8a5a3a"/>
+    <g stroke="#6b4a32" stroke-width="1.5"><path d="M-2 64v10M14 64v10M30 64v10M46 64v10M62 64v10"/></g>
+  </g>
+
+  <!-- houseboat -->
+  <g transform="translate(78 516)">
+    <path d="M-30 14c20 8 60 8 82 0l-4 8c-24 6-56 6-74 0Z" fill="#5b3a1e"/>
+    <path d="M-24 14V2c10-8 50-8 66 0v12Z" fill="#c7a271"/>
+    <path d="M-26 3c12-10 56-10 70 0" stroke="#8c6a3e" stroke-width="2" fill="none"/>
+    <g fill="#6e4a2a"><rect x="-18" y="5" width="6" height="7"/><rect x="-6" y="5" width="6" height="7"/><rect x="6" y="5" width="6" height="7"/><rect x="18" y="5" width="6" height="7"/><rect x="30" y="5" width="6" height="7"/></g>
+  </g>
+
+  <!-- water -->
+  <rect y="540" width="400" height="110" fill="url(#water)"/>
+  <g stroke="#fff6ef" stroke-width="1.2" opacity=".55">
+    <path d="M150 560h100M120 576h160M140 594h120M100 612h200M130 630h140"/>
+  </g>
+  <g opacity=".25" fill="#6f7f3a"><path d="M300 552h80v6h-80Z"/></g>
+
+  <!-- wooden deck -->
+  <path d="M0 650h400v150H0Z" fill="url(#floor)"/>
+  <g stroke="#5a2611" stroke-width="1" opacity=".5"><path d="M0 668h400M0 690h400M0 718h400M0 752h400"/></g>
+  <g fill="#fff2d8" opacity=".35"><path d="M170 650h60l20 150h-100Z"/></g>
+
+  <!-- petals -->
+  <g fill="#e0607a">
+    <ellipse cx="150" cy="668" rx="5" ry="2.5"/><ellipse cx="162" cy="674" rx="4" ry="2"/>
+    <ellipse cx="236" cy="664" rx="5" ry="2.5"/><ellipse cx="250" cy="670" rx="4" ry="2"/>
+    <ellipse cx="300" cy="672" rx="4" ry="2"/><ellipse cx="120" cy="690" rx="4" ry="2"/>
+  </g>
+
+  <!-- left tall brass lamp -->
+  <g transform="translate(86 520)">
+    <use href="#flame" x="0" y="0"/>
+    <use href="#flame" x="-12" y="4"/>
+    <use href="#flame" x="12" y="4"/>
+    <path d="M-16 4h32l-4 6h-24Z" fill="url(#brassV)"/>
+    <path d="M-3 10h6v28h-6Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="40" rx="8" ry="4" fill="url(#brassV)"/>
+    <path d="M-2 44h4v60h-4Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="78" rx="6" ry="3" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="104" rx="7" ry="3" fill="url(#brassV)"/>
+    <path d="M-5 106h10l12 26h-34Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="134" rx="20" ry="5" fill="url(#brassV)"/>
+  </g>
+  <!-- uruli with jasmine -->
+  <g transform="translate(140 640)">
+    <path d="M-30 0h60c-4 16-18 22-30 22S-26 16-30 0Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="0" rx="30" ry="6" fill="#a8722a"/>
+    <g fill="#fffaf0" stroke="#e8dcc0" stroke-width=".5">
+      <circle cx="-18" cy="-4" r="4"/><circle cx="-10" cy="-7" r="4"/><circle cx="-2" cy="-9" r="4.2"/><circle cx="7" cy="-8" r="4"/><circle cx="15" cy="-5" r="4"/>
+      <circle cx="-14" cy="-11" r="3.5"/><circle cx="-5" cy="-14" r="3.6"/><circle cx="4" cy="-14" r="3.6"/><circle cx="12" cy="-11" r="3.4"/>
+      <circle cx="-22" cy="0" r="3.4"/><circle cx="22" cy="-1" r="3.4"/>
+    </g>
+    <g fill="#5d7a2e"><path d="M-30-2c-6-2-10 2-12 4 6 0 9-1 12-4Z"/><path d="M30-2c6-2 10 2 12 4-6 0-9-1-12-4Z"/></g>
+  </g>
+  <!-- right small brass lamp -->
+  <g transform="translate(306 590)">
+    <use href="#flame" x="0" y="0"/>
+    <path d="M-10 4h20l-3 5h-14Z" fill="url(#brassV)"/>
+    <path d="M-2 9h4v44h-4Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="28" rx="5" ry="2.5" fill="url(#brassV)"/>
+    <path d="M-4 52h8l8 18h-24Z" fill="url(#brassV)"/>
+    <ellipse cx="0" cy="71" rx="13" ry="3.5" fill="url(#brassV)"/>
+  </g>
+</svg>
