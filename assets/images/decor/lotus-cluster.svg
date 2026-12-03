@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="66 26 168 76">
+  <!-- [DECORATIVE_ASSETS] Pink lotus blooms on floating leaves (used beside the temple scenes) -->
+  <defs>
+    <linearGradient id="pet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b6c6"/><stop offset=".6" stop-color="#e57a98"/><stop offset="1" stop-color="#c94f74"/></linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3ea"/><stop offset="1" stop-color="#f19ab2"/></linearGradient>
+    <radialGradient id="leaf" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#9cbd52"/><stop offset=".7" stop-color="#5f8a2c"/><stop offset="1" stop-color="#3e5f1a"/></radialGradient>
+    <g id="lotus">
+      <path d="M0 0c-11-3-18-11-17-22 7 4 14 12 17 22Z" fill="url(#pet)"/>
+      <path d="M0 0c11-3 18-11 17-22-7 4-14 12-17 22Z" fill="url(#pet)"/>
+      <path d="M0 0c-7-6-10-16-6-27 5 8 7 18 6 27Z" fill="url(#pet)"/>
+      <path d="M0 0c7-6 10-16 6-27-5 8-7 18-6 27Z" fill="url(#pet)"/>
+      <path d="M0 0c-4-10-3-22 0-31 3 9 4 21 0 31Z" fill="url(#inner)"/>
+      <path d="M-3-4c1-8 1-16 3-22M3-4c-1-8-1-16-3-22" stroke="#c94f74" stroke-width=".5" fill="none" opacity=".6"/>
+      <path d="M-14 0c5 3 23 3 28 0" stroke="#b94467" stroke-width=".7" fill="none"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0c-6-4-7-12-1-20 0 0 1-1 1-1s1 1 1 1c6 8 5 16-1 20Z" fill="url(#pet)"/>
+      <path d="M0 0c-2-6-2-13 0-20 2 7 2 14 0 20Z" fill="url(#inner)"/>
+    </g>
+  </defs>
+  <!-- water ripples -->
+  <g stroke="#e7c4b2" stroke-width=".8"><path d="M80 94h40M178 96h46M110 99h80"/></g>
+  <ellipse cx="150" cy="96" rx="76" ry="5" fill="#c97a8a" opacity=".12"/>
+  <!-- leaves -->
+  <ellipse cx="150" cy="84" rx="62" ry="12" fill="url(#leaf)"/>
+  <ellipse cx="108" cy="82" rx="30" ry="8.5" fill="url(#leaf)"/>
+  <ellipse cx="194" cy="88" rx="28" ry="7.5" fill="url(#leaf)"/>
+  <path d="M150 84l42-6M150 84l-38-4" stroke="#3e5f1a" stroke-width=".6"/>
+  <!-- stems + blooms, all fully inside the frame -->
+  <path d="M100 78v-8" stroke="#5f8a2c" stroke-width="1.2"/>
+  <use href="#bud" transform="translate(100 72) scale(.8)"/>
+  <use href="#lotus" transform="translate(128 78) scale(1.05)"/>
+  <use href="#lotus" transform="translate(162 70) scale(1.2)"/>
+  <use href="#lotus" transform="translate(186 86) scale(.95)"/>
+</svg>

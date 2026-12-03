@@ -24,7 +24,7 @@
 .scene-lamp { position: absolute; left: 6%; bottom: 0; height: 92%; width: auto; }
 .scene-uruli { position: absolute; left: 13%; bottom: 0; width: 19%; }
 .scene--full .scene-temple { right: 4%; width: 84%; }
-.scene-lotus { position: absolute; right: -6%; bottom: -6%; width: 38%; clip-path: inset(48% 0 0 30%); }
+.scene-lotus { position: absolute; right: 0; bottom: 0; width: 30%; }
 
 /* ---------- BLESSING ---------- */
 .blessing { padding-top: 36px; gap: 14px; }

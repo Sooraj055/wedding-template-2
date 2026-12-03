@@ -29,7 +29,7 @@
         <img class="scene-temple" src="${IMG}temple-sketch.svg" alt="">
         <img class="scene-lamp" src="${IMG}lamp.svg" alt="">
         <img class="scene-uruli" src="${IMG}uruli.svg" alt="">
-        ${full ? `<img class="scene-lotus" src="${IMG}lotus-pond.svg" alt="">` : ''}
+        ${full ? `<img class="scene-lotus" src="${IMG}lotus-cluster.svg" alt="">` : ''}
       </div>`;
     },
     'arch-card': () =>
