@@ -6,27 +6,46 @@
      2.4s → 4.0s invitation lines fade up one by one
      4.4s "Tap to Open" appears and breathes
    ========================================================= */
+/* --p (0 → 1) is the scroll progress through the first screen, set by js/intro.js.
+   Scrolling "walks through" the doorway: the frame and doors rush past, the scene drifts
+   closer and the whole opening dissolves while the invitation rises up underneath. */
 .intro {
+  --p: 0;
   position: fixed; inset: 0; z-index: 50;
-  background: var(--surround);
   display: flex; justify-content: center;
-  transition: opacity .9s var(--ease), visibility 0s linear .9s;
+  background: rgba(42, 15, 8, calc(1 - var(--p) * 1.6));
+  opacity: clamp(0, calc(1.2 - var(--p) * 1.6), 1);
+  will-change: opacity;
   cursor: pointer;
 }
-.intro.is-leaving { opacity: 0; pointer-events: none; }
+.intro.is-open { cursor: default; }
+.intro.is-through { pointer-events: none; }
 .intro.is-gone { visibility: hidden; }
-/* soft blush flash as the invitation opens */
-.intro::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .5s; }
-.intro.is-leaving::after { opacity: 1; }
 
 .intro-stage {
   position: relative; width: 100%; max-width: 520px; height: 100%;
   overflow: hidden; perspective: 1100px; perspective-origin: 50% 45%;
   container-type: size;
 }
+/* depth layers for the walk-through */
+.intro-depth-near { will-change: transform; position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 45%; transform-origin: 50% 46%; transform: scale(calc(1 + var(--p) * .9)); }
+.intro-depth-far  { will-change: transform; position: absolute; inset: 0; transform-origin: 50% 52%; transform: scale(calc(1 + var(--p) * .22)); }
+.intro-card-wrap  { will-change: transform, opacity; position: absolute; inset: 0; transform: translateY(calc(var(--p) * -14%)); opacity: calc(1 - var(--p) * 2.2); }
+
+/* "scroll" hint shown once the invitation text has appeared */
+.scroll-hint {
+  position: absolute; left: 50%; bottom: 3.5%; z-index: 4; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: var(--f-serif); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: #fff4ec;
+  text-shadow: 0 1px 4px rgba(60, 20, 10, .6);
+  opacity: 0; transition: opacity .8s var(--ease); pointer-events: none;
+}
+.scroll-hint .ico { width: 18px; height: 18px; transform: rotate(90deg); animation: nudge 1.6s ease-in-out infinite; }
+.intro.is-open .scroll-hint { opacity: 1; transition: opacity 1s var(--ease) 4.4s; }
+@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
 
 /* scene behind the doors */
-.intro-scene { position: absolute; inset: 0; transform: scale(1.18); transform-origin: 50% 58%; transition: transform 2.6s var(--ease); }
+.intro-scene { will-change: transform; position: absolute; inset: 0; transform: scale(1.18); transform-origin: 50% 58%; transition: transform 2.6s var(--ease); }
 .intro.is-open .intro-scene { transform: scale(1); }
 .intro-bg, .intro-leaves { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -38,8 +57,8 @@
 .intro.is-open .intro-arch path { stroke-dashoffset: 0; }
 
 .intro-text { position: relative; width: 100%; margin-top: 30%; text-align: center; color: var(--ink); }
-.intro-text > * { opacity: 0; transform: translateY(10px); filter: blur(4px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); }
-.intro.is-open .intro-text > * { opacity: 1; transform: none; filter: none; }
+.intro-text > * { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.intro.is-open .intro-text > * { opacity: 1; transform: none; }
 .intro.is-open .intro-text > :nth-child(1) { transition-delay: 2.3s; }
 .intro.is-open .intro-text > :nth-child(2) { transition-delay: 2.6s; }
 .intro.is-open .intro-text > :nth-child(3) { transition-delay: 2.9s; }
@@ -79,13 +98,13 @@
   position: absolute; top: 2%; bottom: 0; left: 5.5%; right: 5.5%;
   transform-style: preserve-3d; pointer-events: none;
 }
-.door { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; backface-visibility: hidden; transition: transform 2.2s var(--ease-door), filter 2.2s; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; backface-visibility: hidden; transition: transform 2.2s var(--ease-door); will-change: transform; }
 .door img { width: 100%; height: 100%; }
 .door--left { left: 0; transform-origin: 0 50%; }
 .door--right { right: 0; transform-origin: 100% 50%; }
 
-.intro.is-open .door--left { transform: rotateY(81deg); filter: brightness(1.08) saturate(1.1); }
-.intro.is-open .door--right { transform: rotateY(-81deg); filter: brightness(1.08) saturate(1.1); }
+.intro.is-open .door--left { transform: rotateY(81deg); }
+.intro.is-open .door--right { transform: rotateY(-81deg); }
 /* closed-door hint: a gentle glow line in the seam */
 .doors::after {
   content: ""; position: absolute; left: 50%; top: 10%; bottom: 0; width: 2px; transform: translateX(-50%);
@@ -111,3 +130,7 @@
 @media (prefers-reduced-motion: reduce) {
   .door, .intro-scene, .intro-text > *, .intro-arch path, .intro-tap { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* the doorway screen inside the page flow (sits under the fixed .intro) */
+.intro-spacer { height: 100vh; height: 100lvh; }
+.intro .skip { opacity: calc(1 - var(--p) * 3); }

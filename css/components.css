@@ -89,7 +89,7 @@
   opacity: 0; transform: translateY(-8px); pointer-events: none;
   transition: opacity .6s var(--ease) .4s, transform .6s var(--ease) .4s;
 }
-body:not(.is-locked) .controls { opacity: 1; transform: none; pointer-events: auto; }
+body.is-entered .controls { opacity: 1; transform: none; pointer-events: auto; }
 .ctrl { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: transform .2s; }
 .ctrl:active { transform: scale(.92); }
 .ctrl .ico { width: 19px; height: 19px; }
@@ -103,7 +103,7 @@ body:not(.is-locked) .controls { opacity: 1; transform: none; pointer-events: au
 /* ---------- menu ---------- */
 .menu { position: fixed; inset: 0; z-index: 60; visibility: hidden; }
 .menu.is-open { visibility: visible; }
-.menu-backdrop { position: absolute; inset: 0; background: rgba(60, 15, 20, .35); opacity: 0; transition: opacity .4s; backdrop-filter: blur(2px); }
+.menu-backdrop { position: absolute; inset: 0; background: rgba(60, 15, 20, .35); opacity: 0; transition: opacity .4s; }
 .menu.is-open .menu-backdrop { opacity: 1; }
 .menu-panel {
   position: absolute; top: 0; bottom: 0; right: max(0px, calc(50vw - var(--page-w) / 2));

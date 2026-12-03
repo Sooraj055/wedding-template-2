@@ -7,7 +7,7 @@ It is plain HTML, CSS and JavaScript. There is no build step and nothing to inst
 
 1. **Doors.** Carved teak doors sit under a wooden arch with jasmine garlands, a **Tap to Open** button and a **SKIP** button. Nothing moves until the guest taps.
 2. **Tap to Open.** The music starts and the doors swing inward in 3D while the backwater scene zooms out. A gold arch outline draws itself and a lotus appears. Then the invitation lines fade in one by one.
-3. **Into the invitation.** A few seconds later the screen fades to blush and the hero section plays in. There is no second tap.
+3. **Into the invitation.** Scrolling walks through the doorway. The carved frame and doors sweep past, the scene drifts closer and dissolves, and the invitation rises up underneath. It is tied to the scroll position, so scrolling back up reverses it. If the guest doesn't scroll, a "Scroll" hint appears and the same walk-through glides by itself after a few seconds.
 4. **Invitation page.** It has these sections:
    - Hero (hanging lamp, garlands, names, temple scene, arrow button)
    - Blessing (Ganesha, Sanskrit verse, translation, lotus pond)
@@ -37,8 +37,10 @@ js/
   reveal.js             scroll reveal animations
   music.js  countdown.js  calendar.js  wishes.js  menu.js  main.js
 assets/
-  images/intro/         door.svg + door-right.svg (carved leaves), arch-frame.svg,
-                        arch-leaves.svg, backwater-scene.svg
+  images/intro/         door.webp, door-right.webp, arch-frame.webp, arch-leaves.webp,
+                        backwater-scene.webp  (pre-rendered, fast)
+source/intro/           editable SVG originals of the opening artwork
+tools/render-intro-art.ps1  re-exports source/intro/*.svg → images/intro/*.webp
   images/decor/         lamp, uruli, lotus, temple, palm & house strips, garland, venue
   images/photos/        groom.svg, bride.svg  (placeholder photos)
   audio/background.mp3  placeholder music
@@ -74,7 +76,8 @@ The arched gold frame is applied automatically.
 
 ### 3. Venue picture and backgrounds (`[BACKGROUND_IMAGE]`)
 - **Venue picture:** set `venue.image` to any image. It is cropped into the arched frame.
-- **Opening scene:** replace `assets/images/intro/backwater-scene.svg`. You can use a JPG instead: update the `<img class="intro-bg">` in `index.html`.
+- **Opening scene:** replace `assets/images/intro/backwater-scene.webp` with your own image (WebP or JPG, portrait, about 1040×2080). If you use a different file name, update the `<img class="intro-bg">` in `index.html`.
+- **Doors and frame:** the opening artwork is shown as pre-rendered WebP images, because the editable SVGs in `assets/source/intro/` use heavy lighting effects that would make the site lag. After editing an SVG there, run `powershell -ExecutionPolicy Bypass -File tools/render-intro-art.ps1` to re-export it. You can also simply replace the WebP files with your own images (for example a photo of real doors).
 
 ### 4. Decorative art (`[DECORATIVE_ASSETS]`)
 Every illustration is an SVG in `assets/images/`. To swap one, replace the file and keep the same name.
@@ -90,7 +93,7 @@ Edit `css/variables.css`:
 - **Fonts:** `--f-script` and the other font variables.
 - **Animation speed:** `--reveal-dur`, `--reveal-stagger`, `--reveal-shift`.
 
-The door timeline is described at the top of `css/intro.css`. To change how long the opened-door scene stays on screen before the invitation page appears, set `intro.autoEnterAfterMs`.
+The door timeline is described at the top of `css/intro.css`. To change how long the opened doorway waits before gliding into the invitation by itself, set `intro.autoEnterAfterMs`. The walk-through depth and fade amounts are the `--p` rules at the top of `css/intro.css`.
 
 ### 7. Collecting wishes (RSVP)
 - **Default:** wishes are saved only in each guest's own browser.
@@ -120,4 +123,5 @@ Upload the whole folder to any static host. Each of these is free:
 ## Notes
 
 - **Artwork:** the original video uses photographic and watercolour artwork that can't be copied. All artwork here is hand-built SVG in the same style, at the same positions, so you can swap it for your own art or photos.
+- **Performance:** every animation uses only movement and fading, which phones handle smoothly. Heavy artwork is pre-rendered, and images further down the page load only as the guest scrolls toward them.
 - **Browser support:** current Chrome, Safari (iOS) and Firefox. Motion is reduced automatically for guests who choose reduced motion in their device settings.

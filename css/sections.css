@@ -173,4 +173,5 @@
 
 /* component wrappers that must span the column */
 [data-component="scene"], [data-component="wave"] { width: 100%; display: flex; justify-content: center; }
-.garland, .kd-garland, .intro-garland { filter: drop-shadow(0 2px 2px rgba(90, 30, 20, .28)); }
+/* garlands sway on the GPU (no filters on animated elements) */
+.garland, .kd-garland, .intro-garland { will-change: transform; }

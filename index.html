@@ -15,6 +15,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
 
+  <!-- opening artwork loads first so the doors appear instantly -->
+  <link rel="preload" as="image" href="assets/images/intro/door.webp" />
+  <link rel="preload" as="image" href="assets/images/intro/door-right.webp" />
+  <link rel="preload" as="image" href="assets/images/intro/arch-frame.webp" />
+  <link rel="preload" as="image" href="assets/images/intro/backwater-scene.webp" />
+
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -39,34 +45,43 @@
   <!-- ================= OPENING: temple doors ================= -->
   <div class="intro" id="intro" aria-label="Invitation opening">
     <div class="intro-stage">
-      <div class="intro-scene">
-        <img class="intro-bg" src="assets/images/intro/backwater-scene.svg" alt="" />
-        <img class="intro-leaves" src="assets/images/intro/arch-leaves.svg" alt="" />
-        <div class="intro-card">
-          <span class="intro-lotus" data-icon="lotus"></span>
-          <svg class="intro-arch" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M18 420V160C18 120 46 104 78 100C98 70 126 58 150 34C174 58 202 70 222 100C254 104 282 120 282 160V420"/>
-          </svg>
-          <div class="intro-text">
-            <p class="intro-invited" data-text="intro.invitedLine"></p>
-            <h1 class="intro-heading fit" data-text="intro.heading"></h1>
-            <p class="intro-of"><span data-text="intro.connector"></span></p>
-            <p class="intro-name fit" data-text="couple.groomName"></p>
-            <p class="intro-amp">&amp;</p>
-            <p class="intro-name fit" data-text="couple.brideName"></p>
-            <span class="intro-flower" data-component="ornament"></span>
+      <!-- far layer: the backwater scene and the invitation text inside the arch -->
+      <div class="intro-depth-far">
+        <div class="intro-scene">
+          <img class="intro-bg" src="assets/images/intro/backwater-scene.webp" alt="" />
+          <img class="intro-leaves" src="assets/images/intro/arch-leaves.webp" alt="" />
+        </div>
+        <div class="intro-card-wrap">
+          <div class="intro-card">
+            <span class="intro-lotus" data-icon="lotus"></span>
+            <svg class="intro-arch" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M18 420V160C18 120 46 104 78 100C98 70 126 58 150 34C174 58 202 70 222 100C254 104 282 120 282 160V420"/>
+            </svg>
+            <div class="intro-text">
+              <p class="intro-invited" data-text="intro.invitedLine"></p>
+              <h1 class="intro-heading fit" data-text="intro.heading"></h1>
+              <p class="intro-of"><span data-text="intro.connector"></span></p>
+              <p class="intro-name fit" data-text="couple.groomName"></p>
+              <p class="intro-amp">&amp;</p>
+              <p class="intro-name fit" data-text="couple.brideName"></p>
+              <span class="intro-flower" data-component="ornament"></span>
+            </div>
           </div>
+          <div class="scroll-hint" aria-hidden="true"><span data-text="intro.scrollHint"></span><span data-icon="chevron"></span></div>
         </div>
       </div>
-      <div class="doors" id="doors">
-        <div class="door door--left"><img src="assets/images/intro/door.svg" alt="" /></div>
-        <div class="door door--right"><img src="assets/images/intro/door-right.svg" alt="" /></div>
+      <!-- near layer: doors, carved frame and garlands (rush past while scrolling) -->
+      <div class="intro-depth-near">
+        <div class="doors" id="doors">
+          <div class="door door--left"><img src="assets/images/intro/door.webp" alt="" /></div>
+          <div class="door door--right"><img src="assets/images/intro/door-right.webp" alt="" /></div>
+        </div>
+        <img class="intro-frame" src="assets/images/intro/arch-frame.webp" alt="" />
+        <img class="intro-garland g1" src="assets/images/decor/garland.svg" alt="" />
+        <img class="intro-garland g2" src="assets/images/decor/garland.svg" alt="" />
+        <img class="intro-garland g3" src="assets/images/decor/garland.svg" alt="" />
+        <img class="intro-garland g4" src="assets/images/decor/garland.svg" alt="" />
       </div>
-      <img class="intro-frame" src="assets/images/intro/arch-frame.svg" alt="" />
-      <img class="intro-garland g1" src="assets/images/decor/garland.svg" alt="" />
-      <img class="intro-garland g2" src="assets/images/decor/garland.svg" alt="" />
-      <img class="intro-garland g3" src="assets/images/decor/garland.svg" alt="" />
-      <img class="intro-garland g4" src="assets/images/decor/garland.svg" alt="" />
       <button class="btn btn-maroon intro-tap" id="tapToOpen" type="button">
         <span data-icon="hand"></span><span data-text="intro.tapLabel"></span>
       </button>
@@ -97,6 +112,8 @@
 
   <!-- ================= INVITATION PAGE ================= -->
   <main class="page" id="page">
+    <!-- the first screen-height is the doorway; scrolling through it walks into the invitation -->
+    <div class="intro-spacer" id="introSpacer" aria-hidden="true"></div>
 
     <!-- HERO -->
     <section class="section hero" id="hero">
@@ -126,7 +143,7 @@
       <span class="reveal" data-component="dot-divider"></span>
       <p class="quote reveal" data-text="blessing.translation"></p>
       <p class="caps caps--xs reveal" data-text="blessing.source"></p>
-      <img class="lotus-pond reveal" src="assets/images/decor/lotus-pond.svg" alt="" />
+      <img loading="lazy" decoding="async" class="lotus-pond reveal" src="assets/images/decor/lotus-pond.svg" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="garlands"></div>
@@ -188,7 +205,7 @@
       <span class="reveal" data-component="dot-divider"></span>
       <div class="flourish-title reveal"><span data-icon="flourishL"></span><span class="script script--sm" data-text="families.blessingsTitle"></span><span data-icon="flourishR"></span></div>
       <p class="small-text reveal" data-text="families.blessingsText"></p>
-      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
     </section>
 
     <div data-component="knot-divider"></div>
@@ -215,7 +232,7 @@
         <a class="btn btn-outline" id="gcalBtn" target="_blank" rel="noopener"><span data-icon="calendar"></span>Add to Google Calendar</a>
         <button class="btn btn-outline" id="icsBtn" type="button"><span data-icon="calendar"></span>Add to Apple Calendar</button>
       </div>
-      <img class="strip strip--temple reveal" src="assets/images/decor/temple-sketch.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip strip--temple reveal" src="assets/images/decor/temple-sketch.svg" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="leaves"></div>
@@ -226,16 +243,16 @@
       <h2 class="script title reveal" data-text="venue.title"></h2>
       <span class="reveal" data-component="ornament"></span>
       <figure class="venue-frame reveal">
-        <img class="venue-img" data-src="venue.image" alt="Venue" />
-        <img class="venue-lamp venue-lamp--l" src="assets/images/decor/hanging-lamp.svg" alt="" />
-        <img class="venue-lamp venue-lamp--r" src="assets/images/decor/hanging-lamp.svg" alt="" />
+        <img loading="lazy" decoding="async" class="venue-img" data-src="venue.image" alt="Venue" />
+        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--l" src="assets/images/decor/hanging-lamp.svg" alt="" />
+        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--r" src="assets/images/decor/hanging-lamp.svg" alt="" />
         <span class="frame-outline" data-component="frame-outline"></span>
       </figure>
       <p class="venue-name reveal"><span data-icon="flourishL"></span><span data-text="venue.name"></span><span data-icon="flourishR"></span></p>
       <p class="venue-address reveal" data-text="venue.address"></p>
       <span class="reveal" data-component="ornament"></span>
       <a class="btn btn-maroon reveal" id="mapsBtn" target="_blank" rel="noopener"><span data-icon="send"></span><span data-text="venue.buttonLabel"></span></a>
-      <img class="strip reveal" src="assets/images/decor/palm-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/palm-strip.svg" alt="" />
     </section>
 
     <div data-component="knot-divider"></div>
@@ -252,14 +269,14 @@
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
         <button class="btn btn-maroon btn--sm" type="submit"><span data-icon="send"></span><span data-text="wishes.buttonLabel"></span></button>
       </form>
-      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
       <div class="wall" id="wall">
         <span class="heart-ico reveal" data-icon="heart"></span>
         <h2 class="script title title--md reveal" data-text="wishes.listTitle"></h2>
         <span class="reveal" data-component="ornament"></span>
         <ul class="wish-list" id="wishList"></ul>
       </div>
-      <img class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="garlands"></div>

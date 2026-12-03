@@ -5,19 +5,17 @@
 /* scroll reveal: fade + rise + un-blur, staggered by --i */
 .reveal {
   opacity: 0;
-  transform: translateY(var(--reveal-shift));
-  filter: blur(var(--reveal-blur));
+  transform: translate3d(0, var(--reveal-shift), 0);
   transition:
     opacity var(--reveal-dur) var(--ease),
-    transform var(--reveal-dur) var(--ease),
-    filter var(--reveal-dur) var(--ease);
+    transform var(--reveal-dur) var(--ease);
   transition-delay: calc(var(--i, 0) * var(--reveal-stagger));
 }
-.reveal.is-in { opacity: 1; transform: none; filter: none; }
+.reveal.is-in { opacity: 1; transform: none; }
 /* script titles get a slightly softer, longer reveal */
 .script.reveal { transition-duration: calc(var(--reveal-dur) * 1.3); }
 /* knot dividers draw their line in */
-.knot-divider.reveal { filter: none; transform: none; }
+.knot-divider.reveal { transform: none; }
 .knot-divider path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.6s var(--ease); }
 .knot-divider.is-in path { stroke-dashoffset: 0; }
 .knot-divider .kd-end { opacity: 0; transform-origin: 50% 0; transition: opacity 1s var(--ease) .5s; }
@@ -39,6 +37,6 @@
 @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 2px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { transition-duration: .01s; transition-delay: 0s; filter: none; transform: none; }
+  .reveal { transition-duration: .01s; transition-delay: 0s; transform: none; }
   .garland, .intro-garland, .hero-lamp, .round-arrow::after { animation: none !important; }
 }

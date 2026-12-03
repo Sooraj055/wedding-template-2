@@ -19,9 +19,11 @@ window.WEDDING_CONFIG = {
     heading: "Wedding Celebration",                   // [INVITATION_HEADING]
     connector: "of",
     tapLabel: "Tap to Open",
+    scrollHint: "Scroll",
     skipLabel: "Skip",
     // Doors stay closed until the guest taps "Tap to Open".
-    // After they open, the invitation text plays, then the page moves on by itself after this delay:
+    // After they open, the invitation text plays; if the guest does not scroll, the page glides
+    // smoothly through the doorway into the invitation after this delay:
     autoEnterAfterMs: 6000,
   },
 
