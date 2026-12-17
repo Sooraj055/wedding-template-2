@@ -16,17 +16,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:wght@500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
 
   <!-- opening artwork loads first so the doors appear instantly -->
-  <link rel="preload" as="image" href="assets/images/intro/door.webp" />
-  <link rel="preload" as="image" href="assets/images/intro/door-right.webp" />
-  <link rel="preload" as="image" href="assets/images/intro/arch-frame.webp" />
-  <link rel="preload" as="image" href="assets/images/intro/backwater-scene.webp" />
+  <link rel="preload" as="image" href="assets/images/intro/door.webp?v=2" />
+  <link rel="preload" as="image" href="assets/images/intro/door-right.webp?v=2" />
+  <link rel="preload" as="image" href="assets/images/intro/arch-frame.webp?v=2" />
+  <link rel="preload" as="image" href="assets/images/intro/backwater-scene.webp?v=2" />
 
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/intro.css" />
-  <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/variables.css?v=2" />
+  <link rel="stylesheet" href="css/base.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <link rel="stylesheet" href="css/intro.css?v=2" />
+  <link rel="stylesheet" href="css/sections.css?v=2" />
+  <link rel="stylesheet" href="css/animations.css?v=2" />
 </head>
 <body class="is-locked">
 
@@ -48,8 +48,7 @@
       <!-- far layer: the backwater scene and the invitation text inside the arch -->
       <div class="intro-depth-far">
         <div class="intro-scene">
-          <img class="intro-bg" src="assets/images/intro/backwater-scene.webp" alt="" />
-          <img class="intro-leaves" src="assets/images/intro/arch-leaves.webp" alt="" />
+          <img class="intro-bg" src="assets/images/intro/backwater-scene.webp?v=2" alt="" />
         </div>
         <div class="intro-card-wrap">
           <div class="intro-card">
@@ -73,14 +72,15 @@
       <!-- near layer: doors, carved frame and garlands (rush past while scrolling) -->
       <div class="intro-depth-near">
         <div class="doors" id="doors">
-          <div class="door door--left"><img src="assets/images/intro/door.webp" alt="" /></div>
-          <div class="door door--right"><img src="assets/images/intro/door-right.webp" alt="" /></div>
+          <div class="door door--left"><img src="assets/images/intro/door.webp?v=2" alt="" /></div>
+          <div class="door door--right"><img src="assets/images/intro/door-right.webp?v=2" alt="" /></div>
         </div>
-        <img class="intro-frame" src="assets/images/intro/arch-frame.webp" alt="" />
-        <img class="intro-garland g1" src="assets/images/decor/garland.svg" alt="" />
-        <img class="intro-garland g2" src="assets/images/decor/garland.svg" alt="" />
-        <img class="intro-garland g3" src="assets/images/decor/garland.svg" alt="" />
-        <img class="intro-garland g4" src="assets/images/decor/garland.svg" alt="" />
+        <img class="intro-frame" src="assets/images/intro/arch-frame.webp?v=2" alt="" />
+        <img class="intro-leaves" src="assets/images/intro/arch-leaves.webp?v=2" alt="" />
+        <img class="intro-garland g1" src="assets/images/decor/garland.webp" alt="" />
+        <img class="intro-garland g2" src="assets/images/decor/garland.webp" alt="" />
+        <img class="intro-garland g3" src="assets/images/decor/garland.webp" alt="" />
+        <img class="intro-garland g4" src="assets/images/decor/garland.webp" alt="" />
       </div>
       <button class="btn btn-maroon intro-tap" id="tapToOpen" type="button">
         <span data-icon="hand"></span><span data-text="intro.tapLabel"></span>
@@ -117,9 +117,9 @@
 
     <!-- HERO -->
     <section class="section hero" id="hero">
-      <img class="garland garland--tl" src="assets/images/decor/garland.svg" alt="" />
-      <img class="garland garland--tr" src="assets/images/decor/garland.svg" alt="" />
-      <img class="hero-lamp reveal" src="assets/images/decor/hanging-lamp.svg" alt="" />
+      <img class="garland garland--tl" src="assets/images/decor/garland.webp" alt="" />
+      <img class="garland garland--tr" src="assets/images/decor/garland.webp" alt="" />
+      <img class="hero-lamp reveal" src="assets/images/decor/hanging-lamp.webp" alt="" />
       <p class="caps hero-invited reveal" data-text="hero.invitedLine"></p>
       <span class="reveal" data-component="ornament"></span>
       <h2 class="script hero-script reveal" data-text="hero.script"></h2>
@@ -143,7 +143,7 @@
       <span class="reveal" data-component="dot-divider"></span>
       <p class="quote reveal" data-text="blessing.translation"></p>
       <p class="caps caps--xs reveal" data-text="blessing.source"></p>
-      <img loading="lazy" decoding="async" class="lotus-pond reveal" src="assets/images/decor/lotus-pond.svg" alt="" />
+      <img loading="lazy" decoding="async" class="lotus-pond reveal" src="assets/images/decor/lotus-pond.webp" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="garlands"></div>
@@ -205,7 +205,7 @@
       <span class="reveal" data-component="dot-divider"></span>
       <div class="flourish-title reveal"><span data-icon="flourishL"></span><span class="script script--sm" data-text="families.blessingsTitle"></span><span data-icon="flourishR"></span></div>
       <p class="small-text reveal" data-text="families.blessingsText"></p>
-      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.webp" alt="" />
     </section>
 
     <div data-component="knot-divider"></div>
@@ -232,7 +232,7 @@
         <a class="btn btn-outline" id="gcalBtn" target="_blank" rel="noopener"><span data-icon="calendar"></span>Add to Google Calendar</a>
         <button class="btn btn-outline" id="icsBtn" type="button"><span data-icon="calendar"></span>Add to Apple Calendar</button>
       </div>
-      <img loading="lazy" decoding="async" class="strip strip--temple reveal" src="assets/images/decor/temple-sketch.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip strip--temple reveal" src="assets/images/decor/temple-sketch.webp" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="leaves"></div>
@@ -244,15 +244,15 @@
       <span class="reveal" data-component="ornament"></span>
       <figure class="venue-frame reveal">
         <img loading="lazy" decoding="async" class="venue-img" data-src="venue.image" alt="Venue" />
-        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--l" src="assets/images/decor/hanging-lamp.svg" alt="" />
-        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--r" src="assets/images/decor/hanging-lamp.svg" alt="" />
+        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--l" src="assets/images/decor/hanging-lamp.webp" alt="" />
+        <img loading="lazy" decoding="async" class="venue-lamp venue-lamp--r" src="assets/images/decor/hanging-lamp.webp" alt="" />
         <span class="frame-outline" data-component="frame-outline"></span>
       </figure>
       <p class="venue-name reveal"><span data-icon="flourishL"></span><span data-text="venue.name"></span><span data-icon="flourishR"></span></p>
       <p class="venue-address reveal" data-text="venue.address"></p>
       <span class="reveal" data-component="ornament"></span>
       <a class="btn btn-maroon reveal" id="mapsBtn" target="_blank" rel="noopener"><span data-icon="send"></span><span data-text="venue.buttonLabel"></span></a>
-      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/palm-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/palm-strip.webp" alt="" />
     </section>
 
     <div data-component="knot-divider"></div>
@@ -269,14 +269,14 @@
         <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
         <button class="btn btn-maroon btn--sm" type="submit"><span data-icon="send"></span><span data-text="wishes.buttonLabel"></span></button>
       </form>
-      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.webp" alt="" />
       <div class="wall" id="wall">
         <span class="heart-ico reveal" data-icon="heart"></span>
         <h2 class="script title title--md reveal" data-text="wishes.listTitle"></h2>
         <span class="reveal" data-component="ornament"></span>
         <ul class="wish-list" id="wishList"></ul>
       </div>
-      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.svg" alt="" />
+      <img loading="lazy" decoding="async" class="strip reveal" src="assets/images/decor/house-strip.webp" alt="" />
     </section>
 
     <div data-component="knot-divider" data-variant="garlands"></div>
@@ -299,17 +299,17 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/content.js"></script>
-  <script src="js/reveal.js"></script>
-  <script src="js/music.js"></script>
-  <script src="js/intro.js"></script>
-  <script src="js/countdown.js"></script>
-  <script src="js/calendar.js"></script>
-  <script src="js/wishes.js"></script>
-  <script src="js/menu.js"></script>
-  <script src="js/main.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/content.js?v=2"></script>
+  <script src="js/reveal.js?v=2"></script>
+  <script src="js/music.js?v=2"></script>
+  <script src="js/intro.js?v=2"></script>
+  <script src="js/countdown.js?v=2"></script>
+  <script src="js/calendar.js?v=2"></script>
+  <script src="js/wishes.js?v=2"></script>
+  <script src="js/menu.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

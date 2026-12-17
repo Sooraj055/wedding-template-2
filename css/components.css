@@ -37,10 +37,10 @@
 .knot-divider path { fill: none; stroke: var(--gold); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .kd-knot { position: absolute; left: 50%; top: 4px; width: 22px; height: 15px; transform: translateX(-50%); color: var(--maroon); }
 .kd-end { position: absolute; top: 18px; }
-.kd-leaf { width: 54px; }
+.kd-leaf { width: 34px; }
 .kd-leaf.kd-end--l { left: 10px; }
 .kd-leaf.kd-end--r { right: 10px; transform: scaleX(-1); }
-.kd-garland { width: 22px; top: 22px; }
+.kd-garland { width: auto; height: 110px; top: 22px; }
 .kd-garland.kd-end--l { left: 18px; }
 .kd-garland.kd-end--r { right: 18px; }
 
