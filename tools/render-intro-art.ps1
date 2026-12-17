@@ -1,3 +1,5 @@
+# NOTE: the live intro art (assets/images/intro/*.webp) is now Stitch-generated raster art.
+# Running this script overwrites it with the older SVG renders from assets/source/intro/ - only run it to revert.
 # Re-exports the opening artwork (doors, frame, leaves, scene) from the editable SVGs in
 # assets/source/intro/ to the light-weight WebP files the site uses (assets/images/intro/).
 # The SVGs use heavy lighting/grain filters, so the site shows pre-rendered images instead.

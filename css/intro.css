@@ -48,6 +48,8 @@
 .intro-scene { will-change: transform; position: absolute; inset: 0; transform: scale(1.18); transform-origin: 50% 58%; transition: transform 2.6s var(--ease); }
 .intro.is-open .intro-scene { transform: scale(1); }
 .intro-bg, .intro-leaves { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-bg { object-position: 50% 100%; }
+.intro-leaves { object-fit: fill; pointer-events: none; } /* stretches with the frame so the foliage stays on the arch */
 
 .intro-card { position: absolute; left: 12%; right: 12%; top: 19%; bottom: 6%; display: flex; flex-direction: column; align-items: center; }
 .intro-lotus { width: 38px; height: 26px; color: #b07040; margin-top: 2%; opacity: 0; transform: translateY(6px); transition: all .9s var(--ease) 1.5s; }
@@ -113,7 +115,7 @@
 .intro.is-open .doors::after { display: none; }
 
 /* jasmine garlands at the top corners */
-.intro-garland { position: absolute; top: -1%; width: 7.2%; height: auto; pointer-events: none; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
+.intro-garland { position: absolute; top: -1%; width: auto; height: auto; pointer-events: none; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
 .intro-garland.g1 { left: 1%; height: 27%; }
 .intro-garland.g2 { left: 7.5%; height: 18%; animation-delay: -1.2s; }
 .intro-garland.g3 { right: 7.5%; height: 18%; animation-delay: -2.1s; }

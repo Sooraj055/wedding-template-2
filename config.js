@@ -93,7 +93,7 @@ window.WEDDING_CONFIG = {
     address: "[VENUE_ADDRESS]",
     mapsLink: "[MAPS_LINK]",             // full Google Maps URL; if left as placeholder, a search link is built
     buttonLabel: "Get Directions",
-    image: "assets/images/decor/venue-temple.svg",   // [BACKGROUND_IMAGE] of the venue
+    image: "assets/images/decor/venue-temple.webp",   // [BACKGROUND_IMAGE] of the venue
   },
 
   /* ---------- Wishes / RSVP ---------- */

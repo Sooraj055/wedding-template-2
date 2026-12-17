@@ -17,8 +17,8 @@
     'knot-divider': (el) => {
       const v = el.dataset.variant || '';
       let ends = '';
-      if (v === 'leaves') ends = `<img class="kd-end kd-end--l kd-leaf" src="${IMG}leaf-sprig.svg" alt=""><img class="kd-end kd-end--r kd-leaf" src="${IMG}leaf-sprig.svg" alt="">`;
-      if (v === 'garlands') ends = `<img class="kd-end kd-end--l kd-garland" src="${IMG}garland.svg" alt=""><img class="kd-end kd-end--r kd-garland" src="${IMG}garland.svg" alt="">`;
+      if (v === 'leaves') ends = `<img class="kd-end kd-end--l kd-leaf" src="${IMG}leaf-sprig.webp" alt=""><img class="kd-end kd-end--r kd-leaf" src="${IMG}leaf-sprig.webp" alt="">`;
+      if (v === 'garlands') ends = `<img class="kd-end kd-end--l kd-garland" src="${IMG}garland.webp" alt=""><img class="kd-end kd-end--r kd-garland" src="${IMG}garland.webp" alt="">`;
       return `<div class="knot-divider reveal">
         <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C70 30 130 10 200 14S330 30 400 34"/></svg>
         <span class="kd-knot" data-icon="knot"></span>${ends}</div>`;
@@ -26,10 +26,10 @@
     scene: (el) => {
       const full = el.dataset.variant === 'full';
       return `<div class="scene ${full ? 'scene--full' : 'scene--hero'}">
-        <img class="scene-temple" src="${IMG}temple-sketch.svg" alt="">
-        <img class="scene-lamp" src="${IMG}lamp.svg" alt="">
-        <img class="scene-uruli" src="${IMG}uruli.svg" alt="">
-        ${full ? `<img class="scene-lotus" src="${IMG}lotus-cluster.svg" alt="">` : ''}
+        <img class="scene-temple" src="${IMG}temple-sketch.webp" alt="">
+        <img class="scene-lamp" src="${IMG}lamp.webp" alt="">
+        <img class="scene-uruli" src="${IMG}uruli.webp" alt="">
+        ${full ? `<img class="scene-lotus" src="${IMG}lotus-cluster.webp" alt="">` : ''}
       </div>`;
     },
     'arch-card': () =>
