@@ -27,7 +27,7 @@
   };
 
   window.resetReveal = function () {
-    document.querySelectorAll('#page .reveal').forEach((el) => el.classList.remove('is-in'));
+    document.querySelectorAll('#page .reveal').forEach((el) => el.classList.remove('is-in', 'is-done'));
     if (io) document.querySelectorAll('#page .reveal').forEach((el) => { if (!el.closest('#hero')) io.observe(el); });
   };
 })();

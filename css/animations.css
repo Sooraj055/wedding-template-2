@@ -26,10 +26,6 @@
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 @keyframes seam { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 @keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
-@keyframes tick { 0% { transform: translateY(-30%); opacity: 0; } 100% { transform: none; opacity: 1; } }
-@keyframes popIn { 0% { transform: translateY(-10px) scale(.96); opacity: 0; } 100% { transform: none; opacity: 1; } }
-@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes sound { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* gentle float for the lamp flame glow */

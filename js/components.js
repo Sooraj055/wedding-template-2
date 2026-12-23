@@ -32,6 +32,10 @@
         ${full ? `<img class="scene-lotus" src="${IMG}lotus-cluster.webp" alt="">` : ''}
       </div>`;
     },
+    // unlit brass lamp + five separate flames, lit one by one by js/motion.js
+    'night-lamp': () => `<img src="${IMG}lamp-unlit.webp?v=3" alt="">` +
+      [[52, 30.2], [25, 28.2], [73.4, 28], [2.8, 29.2], [97.4, 29]].map(([x, y]) =>
+        `<span class="flame" style="left:${x}%;top:${y}%"><img src="${IMG}flame.webp?v=3" alt=""></span>`).join(''),
     'arch-card': () =>
       `<svg class="arch-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${ARCH_D}"/></svg>`,
     'frame-outline': () =>

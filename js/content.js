@@ -48,6 +48,19 @@
       const v = get(el.dataset.placeholder);
       if (v) el.placeholder = v;
     });
+    // lists
+    const C = window.WEDDING_CONFIG;
+    const fill = (id, list, tpl) => {
+      const el = document.getElementById(id);
+      if (!list || !list.length) el.remove(); else el.innerHTML = list.map(tpl).join('');
+    };
+    if (root === document) {
+      fill('moments', C.story.moments, (m) => `<li class="reveal"><b>${esc(m.year)}</b><span>${esc(m.text)}</span></li>`);
+      fill('eventList', C.events.list, (e) => `<li class="event"><span class="event-bud" aria-hidden="true">${window.ICONS.flower}</span><h3>${esc(e.name)}</h3><p class="event-when">${esc(e.when)}</p><p>${esc(e.where)}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ''}</li>`);
+      fill('travel', C.venue.travel, (t) => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.text)}</dd></div>`);
+      const b = document.getElementById('footerBrand');
+      b.textContent = C.footer.brand; b.href = C.footer.link;
+    }
     const c = window.WEDDING_CONFIG.couple;
     document.title = `${c.groomName} & ${c.brideName} · Wedding Invitation`;
   };

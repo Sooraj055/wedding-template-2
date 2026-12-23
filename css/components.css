@@ -66,8 +66,6 @@
   box-shadow: 0 2px 8px rgba(120, 50, 50, .06);
 }
 .btn-outline:hover { background: rgba(255, 245, 241, .7); border-color: var(--gold); }
-.btn.is-loading { opacity: .75; pointer-events: none; }
-.btn.is-loading .ico { animation: spin 1s linear infinite; }
 
 .round-arrow {
   display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
@@ -119,11 +117,3 @@ body.is-entered .controls { opacity: 1; transform: none; pointer-events: auto; }
 .menu-list li { opacity: 0; transform: translateX(16px); transition: opacity .4s, transform .4s var(--ease); transition-delay: calc(var(--i) * 50ms + .15s); }
 .menu.is-open .menu-list li { opacity: 1; transform: none; }
 
-/* ---------- toast ---------- */
-.toast {
-  position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 20px);
-  background: var(--maroon-deep); color: #fbe9e4; padding: 10px 20px; border-radius: 999px;
-  font-size: 1rem; opacity: 0; pointer-events: none; transition: all .4s var(--ease); box-shadow: var(--shadow);
-  max-width: calc(100vw - 40px); text-align: center;
-}
-.toast.is-show { opacity: 1; transform: translate(-50%, 0); }

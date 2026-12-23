@@ -1,22 +1,22 @@
 /* =====================================================================
    WEDDING CONFIGURATION — the ONLY file you need to edit for a new couple.
    Every piece of text, date, image and link on the site comes from here.
-   Replace each [PLACEHOLDER] with your own details.
+   EVERY NAME, DATE AND PLACE BELOW IS A MADE-UP SAMPLE. Replace them for a real couple.
    ===================================================================== */
 window.WEDDING_CONFIG = {
   /* ---------- Couple ---------- */
   couple: {
-    groomName: "[GROOM_NAME]",          // e.g. "Arjun Menon"
-    brideName: "[BRIDE_NAME]",          // e.g. "Meera Nair"
-    coupleNames: "[COUPLE_NAMES]",      // used in the signature: "Arjun & Meera"
-    groomPhoto: "assets/images/photos/groom.svg",   // [COUPLE_PHOTO] – swap for .jpg/.png
-    bridePhoto: "assets/images/photos/bride.svg",   // [COUPLE_PHOTO]
+    groomName: "Arjun Menon",
+    brideName: "Gayathri Nair",
+    coupleNames: "Arjun & Gayathri",    // used in the signature
+    groomPhoto: "assets/images/photos/groom.webp",  // painted sample – swap for a photo (4:5)
+    bridePhoto: "assets/images/photos/bride.webp",
   },
 
   /* ---------- Opening (door) screen ---------- */
   intro: {
     invitedLine: "You are cordially invited to the",
-    heading: "Wedding Celebration",                   // [INVITATION_HEADING]
+    heading: "Wedding Celebration",
     connector: "of",
     tapLabel: "Tap to Open",
     scrollHint: "Scroll",
@@ -39,14 +39,20 @@ window.WEDDING_CONFIG = {
     invocation: "॥ श्री गणेशाय नमः ॥",
     verse: ["इहैव स्तं मा वि यौष्टं विश्वमायुर्व्यश्नुतम् ।", "क्रीळन्तौ पुत्रैर्नप्तृभिर्मोदमानौ स्वे गृहे ॥"],
     transliteration: ["ihaiva stam mā vi yauṣṭam viśvam āyur vy aśnutam |", "krīḷantau putrair naptṛbhir modamānau sve gṛhe ||"],
-    translation: "“Stay here together and never be parted; may you enjoy a full life, rejoicing with your children and grandchildren in your own home.”", // [WELCOME_MESSAGE]
+    translation: "“Stay here together and never be parted; may you enjoy a full life, rejoicing with your children and grandchildren in your own home.”",
     source: "Rigveda 10.85.42",
   },
 
   /* ---------- Our Story ---------- */
   story: {
     title: "Our Story",
-    tagline: "[INVITATION_MESSAGE]",    // e.g. "A story written by destiny, sealed with love."
+    tagline: "A story written by destiny, sealed with love.",
+    // three short moments, joined by a thread that draws as the guest scrolls ([] hides them)
+    moments: [
+      { year: "2021", text: "Met over chai, one rainy evening in Fort Kochi" },
+      { year: "2025", text: "A yes, on the ferry home to Vaikom" },
+      { year: "2027", text: "Two homes become one" },
+    ],
   },
 
   /* ---------- Families ---------- */
@@ -55,63 +61,72 @@ window.WEDDING_CONFIG = {
     groom: {
       label: "Groom's Family",
       relation: "S/o",
-      parents: ["[GROOM_FAMILY]", "& [GROOM_MOTHER]"],   // two short lines
-      home: "[GROOM_HOME]",
-      city: "[GROOM_CITY]",
+      parents: ["Mr. Raghavan Menon", "& Mrs. Sudha Menon"],   // two short lines
+      home: "Pournami, Poonkunnam",
+      city: "Thrissur, Kerala",
     },
     bride: {
       label: "Bride's Family",
       relation: "D/o",
-      parents: ["[BRIDE_FAMILY]", "& [BRIDE_MOTHER]"],
-      home: "[BRIDE_HOME]",
-      city: "[BRIDE_CITY]",
+      parents: ["Mr. Unnikrishnan Nair", "& Mrs. Latha Nair"],
+      home: "Sreevalsam, Thirunakkara",
+      city: "Kottayam, Kerala",
     },
     sharingTitle: "Sharing Our Happiness",
     siblingsLabel: "Groom's Siblings",
-    siblings: "[SIBLING_NAMES]",
+    siblings: "Aparna Menon & Rohith Menon",
     blessingsTitle: "With the Blessings of",
-    blessingsText: "[FAMILY_MESSAGE]",   // e.g. "Our Beloved Family & Well-wishers"
+    blessingsText: "Our grandparents, beloved family & well-wishers",
   },
 
   /* ---------- The Wedding (event) ---------- */
   wedding: {
-    // ISO date-time used for the live countdown and calendar buttons  ← [WEDDING_DATE] + [WEDDING_TIME]
+    // ISO date-time used for the live countdown and calendar buttons
     startISO: "2027-02-14T11:00:00+05:30",
     endISO:   "2027-02-14T14:00:00+05:30",
-    dayLabel: "[WEDDING_DAY],",          // e.g. "Sunday,"
-    dateLabel: "[WEDDING_DATE]",         // e.g. "20 December 2026"
-    eventName: "[EVENT_DETAILS]",        // e.g. "Thalikettu"
-    timeLabel: "[WEDDING_TIME]",         // e.g. "11:00 AM – 2:00 PM"
+    dayLabel: "Sunday,",
+    dateLabel: "14 February 2027",
+    eventName: "Thalikettu",
+    timeLabel: "11:00 AM – 2:00 PM",
     countdownTitle: "Countdown to the Wedding",
     calendarTitle: "Wedding of {coupleNames}",   // {coupleNames} is filled from couple.coupleNames
+  },
+
+  /* ---------- The lamps (night scene that opens as the guest scrolls) ---------- */
+  lamps: {
+    line: ["As the lamps are lit,", "two families become one"],
+    day: "Sunday",
+    date: "14",
+    month: "February 2027",
+    place: "Kumarakom, Kerala",
+  },
+
+  /* ---------- Celebrations (list of functions) ---------- */
+  events: {
+    title: "The Celebrations",
+    list: [
+      { name: "Mehendi Evening", when: "Friday, 12 February · 5:00 PM", where: "Sreevalsam, Kottayam", note: "Music, chai and henna for everyone" },
+      { name: "Haldi", when: "Saturday, 13 February · 9:30 AM", where: "At both family homes", note: "Come in something yellow" },
+      { name: "Thalikettu", when: "Sunday, 14 February · 11:00 AM", where: "Kayal Mandapam, Kumarakom", note: "Please be seated by 10:45 AM" },
+      { name: "Sadya", when: "Sunday, 14 February · 12:30 PM", where: "Dining hall, by the water", note: "A full feast on the banana leaf" },
+      { name: "Reception", when: "Sunday, 14 February · 6:30 PM", where: "The lakeside lawn", note: "Dinner under the lamps" },
+    ],
   },
 
   /* ---------- Venue ---------- */
   venue: {
     title: "Venue",
-    name: "[WEDDING_VENUE]",
-    address: "[VENUE_ADDRESS]",
-    mapsLink: "[MAPS_LINK]",             // full Google Maps URL; if left as placeholder, a search link is built
+    name: "Kayal Mandapam",
+    address: "Lake Road, Kumarakom, Kottayam, Kerala",
+    mapsLink: "",                         // full Google Maps URL; if empty, a search link is built
     buttonLabel: "Get Directions",
-    image: "assets/images/decor/venue-temple.webp",   // [BACKGROUND_IMAGE] of the venue
-  },
-
-  /* ---------- Wishes / RSVP ---------- */
-  wishes: {
-    title: "Send Your Wishes",
-    intro: "[RSVP_DETAILS]",            // e.g. "Shower your blessings and warm wishes as we begin this new chapter together."
-    namePlaceholder: "Your Name *",
-    messagePlaceholder: "Write your wishes here... *",
-    buttonLabel: "Send Wishes",
-    listTitle: "Blessings & Wishes",
-    // Optional: POST each wish as JSON to your own endpoint (Formspree, Google Apps Script, etc.)
-    // Leave empty to keep wishes in the guest's browser only.
-    endpoint: "",
-    // Wishes shown by default (seed list)
-    seed: [
-      { name: "[GUEST_NAME]", message: "Happy married life", hoursAgo: 22 },
-      { name: "[GUEST_NAME]", message: "Happy married life 💕", hoursAgo: 22 },
+    // small practical notes under the map button ([] hides them)
+    travel: [
+      { label: "By air", text: "Cochin International, about 2 hours by road" },
+      { label: "By train", text: "Kottayam station, about 30 minutes away" },
+      { label: "Parking", text: "Free for guests, beside the main gate" },
     ],
+    image: "assets/images/decor/venue-temple.webp",   // picture of the venue
   },
 
   /* ---------- Thank you ---------- */
@@ -124,8 +139,9 @@ window.WEDDING_CONFIG = {
 
   /* ---------- Footer ---------- */
   footer: {
-    text: "[CONTACT_DETAILS]",           // e.g. "Made with ♥ by the family"
-    year: "2026",
+    text: "Made with ♥ by",
+    brand: "Swara",
+    link: "https://www.instagram.com/swara_designss_/",
   },
 
   /* ---------- Media ---------- */
@@ -141,8 +157,8 @@ window.WEDDING_CONFIG = {
     { label: "Our Story", target: "story" },
     { label: "Our Families", target: "families" },
     { label: "The Wedding", target: "wedding" },
+    { label: "Celebrations", target: "events" },
     { label: "Venue", target: "venue" },
-    { label: "Wishes", target: "wishes" },
     { label: "Thank You", target: "thanks" },
   ],
 };

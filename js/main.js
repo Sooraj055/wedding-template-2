@@ -5,11 +5,11 @@
   renderContent();
   fitText();
   Music.init();
-  initWishes();      // before initReveal so the wish cards get observed
   initReveal();
   initCountdown();
   initCalendar();
   initMenu();
+  initMotion();      // scroll effects; after initReveal so split text keeps its reveal classes
   Intro.init();
 
   // smooth in-page anchors (hero arrow etc.)

@@ -37,8 +37,11 @@
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
   /* ---------- smooth programmatic glide (auto-advance / skip) ---------- */
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const page = document.getElementById('page'), controls = document.getElementById('controls');
   function glideTo(target, duration = 1800) {
     cancelGlide();
+    if (still) { window.scrollTo({ top: target, behavior: 'instant' }); return; }
     const start = window.scrollY;
     const t0 = performance.now();
     const step = (now) => {
@@ -60,6 +63,7 @@
   function openDoors() {
     if (stage !== 'closed') return;
     stage = 'open';
+    page.inert = controls.inert = false;
     Music.play();                       // the tap is a user gesture, so audio is allowed
     intro.classList.add('is-open');
     document.body.classList.remove('is-locked');   // scrolling now walks through the doorway
@@ -90,6 +94,7 @@
       clearTimeout(timer);
       cancelGlide();
       stage = 'closed';
+      page.inert = controls.inert = true;             // keyboard stays on the doors until they open
       heroPlayed = false;
       lastP = -1;
       intro.classList.remove('is-open', 'is-through', 'is-gone');

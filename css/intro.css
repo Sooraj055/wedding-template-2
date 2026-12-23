@@ -70,7 +70,7 @@
 .intro.is-open .intro-text > :nth-child(7) { transition-delay: 3.8s; }
 
 .intro-invited { font-size: clamp(.72rem, 3.1vw, .86rem); max-width: 11em; margin: 0 auto; line-height: 1.25; letter-spacing: .02em; }
-.intro-heading { word-spacing: .12em; font-family: var(--f-script); font-weight: 400; color: var(--title); font-size: clamp(1.7rem, 7.6vw, 2.2rem); line-height: 1.1; }
+.intro-heading { word-spacing: .12em; font-family: var(--f-script); font-weight: 400; color: var(--title); font-size: clamp(1.7rem, 7.6vw, 2.2rem); line-height: 1.1; margin-top: 6px; }
 .intro-of { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .85rem; }
 .intro-of::before, .intro-of::after { content: ""; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .intro-of::after { transform: scaleX(-1); }
@@ -136,3 +136,14 @@
 /* the doorway screen inside the page flow (sits under the fixed .intro) */
 .intro-spacer { height: 100vh; height: 100lvh; }
 .intro .skip { opacity: calc(1 - var(--p) * 3); }
+
+/* wide-for-its-height screens show the houseboat higher up: lift the lettering clear of it */
+@container (min-aspect-ratio: 13/25) { .intro-card { top: 14%; } .intro-text { margin-top: 28%; } }
+@container (min-aspect-ratio: 14/25) { .intro-card { top: 11%; } .intro-text { margin-top: 27%; } }
+@container (min-aspect-ratio: 29/50) { .intro-card { top: 8.5%; } .intro-text { margin-top: 24%; } }
+@container (min-aspect-ratio: 16/25) { .intro-text { margin-top: 20%; } }
+@container (min-aspect-ratio: 16/25) and (max-width: 430px) {
+  .intro-lotus { width: 30px; height: 20px; } .intro-text { margin-top: 21%; }
+  .intro-heading { font-size: 1.5rem; margin-top: 2px; } .intro-name { font-size: 1.35rem; } .intro-amp { font-size: 1rem; }
+}
+.skip::after { content: ""; position: absolute; inset: -9px -8px; }
